@@ -1,405 +1,515 @@
-/* ========================================
-   PREMIUM WEDDING INVITATION - JAVASCRIPT
-   ======================================== */
+/* ==========================================================================
+   WEDDING INVITATION SCRIPT — MUHAMMAD RIZKI VAUZI & EUIS RASMANAH
+   ========================================================================== */
 
-// ===== Configuration =====
-const CONFIG = {
-  // Wedding date - format: YYYY, Month (0-indexed), Day, Hour, Minute
-  weddingDate: new Date(2026, 11, 20, 10, 0, 0), // December 20, 2026 at 10:00 AM
-  
-  // Couple info
-  groomName: 'Rizky',
-  brideName: 'Anindya',
-  groomFullName: 'Rizky Pratama Putra',
-  brideFullName: 'Anindya Cahya Putri',
-  groomParents: 'Putra Bpk. Hadi Susanto & Ibu Sri Wahyuni',
-  brideParents: 'Putri Bpk. Ahmad Fauzi & Ibu Ratna Dewi',
-  
-  // Wedding venue
-  ceremonyVenue: 'The Grand Ballroom',
-  ceremonyAddress: 'Jl. Sudirman No. 88, Jakarta Selatan',
-  ceremonyTime: '10:00 WIB',
-  receptionVenue: 'The Grand Ballroom',
-  receptionAddress: 'Jl. Sudirman No. 88, Jakarta Selatan',
-  receptionTime: '12:00 - 15:00 WIB',
-};
+const RECEPTION_TARGET = new Date('2027-01-16T12:00:00+07:00');
+const STORAGE_KEY = 'mrv_er_wedding_wishes_v1';
 
-// ===== Loading Screen =====
 document.addEventListener('DOMContentLoaded', () => {
-  const loading = document.getElementById('loading-screen');
-  
-  setTimeout(() => {
-    loading.classList.add('hidden');
-    document.body.style.overflow = 'auto';
-    initParticles();
-    initScrollReveal();
-  }, 2000);
+  initGuestGreeting();
+  initEnvelopeExperience();
+  initAmbientGoldParticles();
+  initCountdown();
+  initNavigation();
+  initScrollReveal();
+  initCopyAccount();
+  initCalendarDownload();
+  initRsvpAndWishes();
 });
 
-// ===== Particles Background =====
-function initParticles() {
-  const canvas = document.getElementById('particles-canvas');
+/* ===== 1. Personalized Guest Greeting (?to= / ?kepada=) ===== */
+function initGuestGreeting() {
+  const params = new URLSearchParams(window.location.search);
+  const rawGuest = params.get('to') || params.get('kepada');
+  if (!rawGuest) return;
+
+  const trimmed = rawGuest.trim();
+  if (!trimmed) return;
+
+  const envelopeGuest = document.getElementById('envelope-guest-name');
+  if (envelopeGuest) {
+    envelopeGuest.textContent = trimmed;
+  }
+
+  const badge = document.getElementById('guest-badge');
+  const display = document.getElementById('guest-name-display');
+  if (badge && display) {
+    display.textContent = trimmed;
+    badge.hidden = false;
+  }
+}
+
+/* ===== 2. Interactive 3D Envelope Opening Experience ===== */
+function initEnvelopeExperience() {
+  const stage = document.getElementById('envelope-stage');
+  const box = document.getElementById('envelope-box');
+  const openBtn = document.getElementById('open-envelope-btn');
+  const openCta = document.getElementById('open-envelope-cta');
+  const shell = document.getElementById('invitation-shell');
+  const replayBtn = document.getElementById('replay-envelope-btn');
+
+  if (!stage || !box || !openBtn || !shell) return;
+
+  let isOpening = false;
+
+  function openEnvelope() {
+    if (isOpening) return;
+    isOpening = true;
+
+    box.classList.add('opening');
+
+    // After flap opens & letter slides up, reveal the full invitation
+    setTimeout(() => {
+      stage.classList.add('opened');
+      document.body.classList.remove('envelope-locked');
+      shell.classList.add('visible');
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    }, 1050);
+  }
+
+  openBtn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    openEnvelope();
+  });
+
+  if (openCta) {
+    openCta.addEventListener('click', (e) => {
+      e.stopPropagation();
+      openEnvelope();
+    });
+  }
+
+  // Allow clicking anywhere on the envelope box to open smoothly
+  box.addEventListener('click', () => {
+    openEnvelope();
+  });
+
+  if (replayBtn) {
+    replayBtn.addEventListener('click', () => {
+      isOpening = false;
+      box.classList.remove('opening');
+      shell.classList.remove('visible');
+      stage.classList.remove('opened');
+      document.body.classList.add('envelope-locked');
+    });
+  }
+}
+
+/* ===== 3. Ambient Golden Shimmer Particles ===== */
+function initAmbientGoldParticles() {
+  const canvas = document.getElementById('ambient-canvas');
   if (!canvas) return;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
   const ctx = canvas.getContext('2d');
-  let particles = [];
-  let animationId;
-  
-  function resizeCanvas() {
+  if (!ctx) return;
+
+  let motes = [];
+
+  function resize() {
     canvas.width = window.innerWidth;
     canvas.height = window.innerHeight;
   }
-  
-  window.addEventListener('resize', resizeCanvas);
-  resizeCanvas();
-  
-  class Particle {
+
+  window.addEventListener('resize', resize);
+  resize();
+
+  class GoldMote {
     constructor() {
-      this.reset();
+      this.reset(true);
     }
-    reset() {
+
+    reset(initial = false) {
       this.x = Math.random() * canvas.width;
-      this.y = Math.random() * canvas.height;
-      this.size = Math.random() * 2 + 0.5;
-      this.speedX = (Math.random() - 0.5) * 0.3;
-      this.speedY = (Math.random() - 0.5) * 0.3;
-      this.opacity = Math.random() * 0.5 + 0.1;
-      this.fadeSpeed = Math.random() * 0.005 + 0.002;
-      this.growing = Math.random() > 0.5;
+      this.y = initial ? Math.random() * canvas.height : canvas.height + 12;
+      this.size = Math.random() * 2.2 + 0.8;
+      this.vy = -(Math.random() * 0.35 + 0.14);
+      this.vx = (Math.random() - 0.5) * 0.24;
+      this.alpha = Math.random() * 0.45 + 0.12;
+      this.isDiamond = Math.random() > 0.72;
     }
+
     update() {
-      this.x += this.speedX;
-      this.y += this.speedY;
-      
-      if (this.growing) {
-        this.opacity += this.fadeSpeed;
-        if (this.opacity >= 0.6) this.growing = false;
-      } else {
-        this.opacity -= this.fadeSpeed;
-        if (this.opacity <= 0.05) this.growing = true;
-      }
-      
-      if (this.x < 0 || this.x > canvas.width || this.y < 0 || this.y > canvas.height) {
-        this.reset();
+      this.x += this.vx;
+      this.y += this.vy;
+      if (this.y < -14 || this.x < -14 || this.x > canvas.width + 14) {
+        this.reset(false);
       }
     }
+
     draw() {
-      ctx.beginPath();
-      ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
-      ctx.fillStyle = `rgba(201, 168, 76, ${this.opacity})`;
-      ctx.fill();
+      ctx.save();
+      ctx.fillStyle = `rgba(241, 220, 159, ${this.alpha})`;
+      if (this.isDiamond) {
+        ctx.translate(this.x, this.y);
+        ctx.rotate(Math.PI / 4);
+        ctx.fillRect(-this.size, -this.size, this.size * 2, this.size * 2);
+      } else {
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.restore();
     }
   }
-  
-  const particleCount = Math.min(80, Math.floor(canvas.width * canvas.height / 15000));
-  for (let i = 0; i < particleCount; i++) {
-    particles.push(new Particle());
+
+  const count = Math.min(48, Math.floor((canvas.width * canvas.height) / 26000));
+  for (let i = 0; i < count; i++) {
+    motes.push(new GoldMote());
   }
-  
-  function animate() {
+
+  function loop() {
     ctx.clearRect(0, 0, canvas.width, canvas.height);
-    particles.forEach(p => {
-      p.update();
-      p.draw();
+    for (const mote of motes) {
+      mote.update();
+      mote.draw();
+    }
+    requestAnimationFrame(loop);
+  }
+
+  loop();
+}
+
+/* ===== 4. Countdown to Resepsi (Sabtu, 16 Januari 2027 · 12:00 WIB) ===== */
+function initCountdown() {
+  const daysEl = document.getElementById('countdown-days');
+  const hoursEl = document.getElementById('countdown-hours');
+  const minutesEl = document.getElementById('countdown-minutes');
+  const secondsEl = document.getElementById('countdown-seconds');
+  if (!daysEl || !hoursEl || !minutesEl || !secondsEl) return;
+
+  const pad = (val) => String(val).padStart(2, '0');
+
+  function update() {
+    const diff = RECEPTION_TARGET.getTime() - Date.now();
+    if (diff <= 0) {
+      daysEl.textContent = '00';
+      hoursEl.textContent = '00';
+      minutesEl.textContent = '00';
+      secondsEl.textContent = '00';
+      return;
+    }
+
+    const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+    const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+    const minutes = Math.floor((diff / (1000 * 60)) % 60);
+    const seconds = Math.floor((diff / 1000) % 60);
+
+    daysEl.textContent = pad(days);
+    hoursEl.textContent = pad(hours);
+    minutesEl.textContent = pad(minutes);
+    secondsEl.textContent = pad(seconds);
+  }
+
+  update();
+  setInterval(update, 1000);
+}
+
+/* ===== 5. Floating Navigation & Scrollspy ===== */
+function initNavigation() {
+  const navItems = Array.from(document.querySelectorAll('.nav-item'));
+  const sections = navItems
+    .map((link) => {
+      const target = document.querySelector(link.getAttribute('href'));
+      return target ? { link, target } : null;
+    })
+    .filter(Boolean);
+
+  navItems.forEach((link) => {
+    link.addEventListener('click', (e) => {
+      const href = link.getAttribute('href');
+      const target = document.querySelector(href);
+      if (target) {
+        e.preventDefault();
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
     });
-    animationId = requestAnimationFrame(animate);
+  });
+
+  function onScroll() {
+    const scrollPos = window.scrollY + 180;
+    let activeId = sections[0]?.target.id || '';
+
+    for (const item of sections) {
+      if (item.target.offsetTop <= scrollPos) {
+        activeId = item.target.id;
+      }
+    }
+
+    navItems.forEach((link) => {
+      const isMatch = link.getAttribute('href') === `#${activeId}`;
+      link.classList.toggle('active', isMatch);
+    });
   }
-  animate();
+
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
 }
 
-// ===== Countdown Timer =====
-function updateCountdown() {
-  const now = new Date();
-  const diff = CONFIG.weddingDate - now;
-  
-  if (diff <= 0) {
-    document.getElementById('countdown-days').textContent = '0';
-    document.getElementById('countdown-hours').textContent = '0';
-    document.getElementById('countdown-minutes').textContent = '0';
-    document.getElementById('countdown-seconds').textContent = '0';
-    return;
-  }
-  
-  const days = Math.floor(diff / (1000 * 60 * 60 * 24));
-  const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-  const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
-  const seconds = Math.floor((diff % (1000 * 60)) / 1000);
-  
-  animateNumber('countdown-days', days);
-  animateNumber('countdown-hours', hours);
-  animateNumber('countdown-minutes', minutes);
-  animateNumber('countdown-seconds', seconds);
-}
-
-function animateNumber(id, newValue) {
-  const el = document.getElementById(id);
-  if (!el) return;
-  const currentValue = parseInt(el.textContent) || 0;
-  if (currentValue !== newValue) {
-    el.style.transform = 'scale(1.1)';
-    el.textContent = newValue;
-    setTimeout(() => {
-      el.style.transform = 'scale(1)';
-    }, 200);
-  }
-}
-
-setInterval(updateCountdown, 1000);
-updateCountdown();
-
-// ===== Navigation Scroll Effect =====
-const navWrapper = document.querySelector('.nav-wrapper');
-const navLinks = document.querySelectorAll('.nav-link');
-const sections = document.querySelectorAll('.section[id]');
-
-window.addEventListener('scroll', () => {
-  // Nav background
-  if (window.scrollY > 80) {
-    navWrapper.classList.add('scrolled');
-  } else {
-    navWrapper.classList.remove('scrolled');
-  }
-  
-  // Active nav link
-  let current = '';
-  sections.forEach(section => {
-    const sectionTop = section.offsetTop - 150;
-    if (window.scrollY >= sectionTop) {
-      current = section.getAttribute('id');
-    }
-  });
-  navLinks.forEach(link => {
-    link.classList.remove('active');
-    if (link.getAttribute('href') === `#${current}`) {
-      link.classList.add('active');
-    }
-  });
-});
-
-// ===== Smooth Scroll =====
-navLinks.forEach(link => {
-  link.addEventListener('click', (e) => {
-    e.preventDefault();
-    const targetId = link.getAttribute('href');
-    const targetEl = document.querySelector(targetId);
-    if (targetEl) {
-      targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
-  });
-});
-
-// ===== Scroll Reveal Animation =====
+/* ===== 6. Scroll Reveal ===== */
 function initScrollReveal() {
   const reveals = document.querySelectorAll('.reveal');
-  
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('revealed');
-        observer.unobserve(entry.target);
-      }
-    });
-  }, {
-    threshold: 0.15,
-    rootMargin: '0px 0px -50px 0px'
-  });
-  
-  reveals.forEach(el => observer.observe(el));
-}
-
-// ===== Music Toggle =====
-const musicToggle = document.getElementById('music-toggle');
-let isMusicPlaying = false;
-
-// Create audio element
-const bgMusic = new Audio('https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3');
-bgMusic.loop = true;
-bgMusic.volume = 0.3;
-
-musicToggle.addEventListener('click', () => {
-  if (isMusicPlaying) {
-    bgMusic.pause();
-    musicToggle.classList.add('paused');
-    isMusicPlaying = false;
-  } else {
-    bgMusic.play().catch(() => {});
-    musicToggle.classList.remove('paused');
-    isMusicPlaying = true;
+  if (!('IntersectionObserver' in window)) {
+    reveals.forEach((el) => el.classList.add('revealed'));
+    return;
   }
-});
 
-// ===== RSVP Form =====
-const rsvpForm = document.getElementById('rsvp-form');
-const rsvpSuccess = document.getElementById('rsvp-success');
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('revealed');
+          observer.unobserve(entry.target);
+        }
+      });
+    },
+    { threshold: 0.12, rootMargin: '0px 0px -36px 0px' }
+  );
 
-if (rsvpForm) {
-  rsvpForm.addEventListener('submit', (e) => {
-    e.preventDefault();
-    
-    const formData = new FormData(rsvpForm);
-    const data = {
-      name: formData.get('name'),
-      attendance: formData.get('attendance'),
-      guests: formData.get('guests'),
-      message: formData.get('message'),
-      timestamp: new Date().toISOString()
-    };
-    
-    // Save to localStorage
-    const rsvpList = JSON.parse(localStorage.getItem('wedding_rsvp') || '[]');
-    rsvpList.push(data);
-    localStorage.setItem('wedding_rsvp', JSON.stringify(rsvpList));
-    
-    // Show success message
-    rsvpForm.style.display = 'none';
-    rsvpSuccess.classList.add('show');
-    
-    // Also add wish if message exists
-    if (data.message) {
-      addWishToList(data.name, data.message);
+  reveals.forEach((el) => observer.observe(el));
+}
+
+/* ===== 7. Copy Bank BRI Account Number ===== */
+function initCopyAccount() {
+  const copyBtn = document.getElementById('copy-bri-btn');
+  if (!copyBtn) return;
+
+  const defaultLabel = copyBtn.querySelector('span')?.textContent || 'Salin Nomor Rekening';
+
+  copyBtn.addEventListener('click', async () => {
+    const accountNum = copyBtn.dataset.copy || '067101014305506';
+    const copied = await writeClipboard(accountNum);
+
+    if (copied) {
+      copyBtn.classList.add('copied');
+      const labelEl = copyBtn.querySelector('span');
+      if (labelEl) labelEl.textContent = 'Nomor Tersalin';
+      showToast('Nomor rekening BRI (067101014305506) disalin');
+
+      setTimeout(() => {
+        copyBtn.classList.remove('copied');
+        if (labelEl) labelEl.textContent = defaultLabel;
+      }, 2200);
+    } else {
+      showToast('Silakan salin manual: 067101014305506');
     }
-    
-    // Reset after 5s
-    setTimeout(() => {
-      rsvpForm.style.display = 'block';
-      rsvpSuccess.classList.remove('show');
-      rsvpForm.reset();
-    }, 5000);
   });
 }
 
-// ===== Wishes =====
-const wishesForm = document.getElementById('wishes-form');
-const wishesList = document.getElementById('wishes-list');
-
-// Load saved wishes
-function loadWishes() {
-  const saved = JSON.parse(localStorage.getItem('wedding_wishes') || '[]');
-  saved.reverse().forEach(wish => {
-    createWishCard(wish.name, wish.message, wish.time);
-  });
-}
-
-function addWishToList(name, message) {
-  const time = new Date().toLocaleString('id-ID', { dateStyle: 'medium', timeStyle: 'short' });
-  const wishes = JSON.parse(localStorage.getItem('wedding_wishes') || '[]');
-  wishes.push({ name, message, time });
-  localStorage.setItem('wedding_wishes', JSON.stringify(wishes));
-  createWishCard(name, message, time, true);
-}
-
-function createWishCard(name, message, time, prepend = false) {
-  const card = document.createElement('div');
-  card.className = 'wish-card';
-  card.innerHTML = `
-    <div class="wish-header">
-      <span class="wish-name">${escapeHtml(name)}</span>
-      <span class="wish-time">${time}</span>
-    </div>
-    <p class="wish-text">"${escapeHtml(message)}"</p>
-  `;
-  
-  if (prepend && wishesList.firstChild) {
-    wishesList.insertBefore(card, wishesList.firstChild);
-  } else {
-    wishesList.appendChild(card);
+async function writeClipboard(text) {
+  if (navigator.clipboard && window.isSecureContext) {
+    try {
+      await navigator.clipboard.writeText(text);
+      return true;
+    } catch {
+      // Fallback below
+    }
+  }
+  try {
+    const textarea = document.createElement('textarea');
+    textarea.value = text;
+    textarea.setAttribute('readonly', '');
+    textarea.style.position = 'fixed';
+    textarea.style.opacity = '0';
+    document.body.appendChild(textarea);
+    textarea.select();
+    const ok = document.execCommand('copy');
+    document.body.removeChild(textarea);
+    return ok;
+  } catch {
+    return false;
   }
 }
 
-function escapeHtml(text) {
-  const div = document.createElement('div');
-  div.textContent = text;
-  return div.innerHTML;
-}
+/* ===== 8. Save Resepsi to Calendar (.ics) ===== */
+function initCalendarDownload() {
+  const btn = document.getElementById('save-calendar-btn');
+  if (!btn) return;
 
-if (wishesForm) {
-  wishesForm.addEventListener('submit', (e) => {
-    e.preventDefault();
-    const formData = new FormData(wishesForm);
-    const name = formData.get('wish-name');
-    const message = formData.get('wish-message');
-    
-    if (name && message) {
-      addWishToList(name, message);
-      wishesForm.reset();
-    }
-  });
-}
-
-loadWishes();
-
-// ===== Copy to Clipboard =====
-function copyToClipboard(text, btnElement) {
-  navigator.clipboard.writeText(text).then(() => {
-    const originalText = btnElement.innerHTML;
-    btnElement.classList.add('copied');
-    btnElement.innerHTML = '✓ Tersalin';
-    
-    setTimeout(() => {
-      btnElement.classList.remove('copied');
-      btnElement.innerHTML = originalText;
-    }, 2000);
-  }).catch(() => {
-    // Fallback
-    const textArea = document.createElement('textarea');
-    textArea.value = text;
-    document.body.appendChild(textArea);
-    textArea.select();
-    document.execCommand('copy');
-    document.body.removeChild(textArea);
-    
-    btnElement.classList.add('copied');
-    btnElement.innerHTML = '✓ Tersalin';
-    setTimeout(() => {
-      btnElement.classList.remove('copied');
-      btnElement.innerHTML = '📋 Salin';
-    }, 2000);
-  });
-}
-
-// ===== Gallery Lightbox =====
-const lightbox = document.getElementById('lightbox');
-const lightboxImg = document.getElementById('lightbox-img');
-const galleryItems = document.querySelectorAll('.gallery-item');
-
-galleryItems.forEach(item => {
-  item.addEventListener('click', () => {
-    const img = item.querySelector('img');
-    if (img) {
-      lightboxImg.src = img.src;
-      lightbox.classList.add('active');
-      document.body.style.overflow = 'hidden';
-    }
-  });
-});
-
-if (lightbox) {
-  lightbox.addEventListener('click', (e) => {
-    if (e.target === lightbox || e.target.classList.contains('lightbox-close')) {
-      lightbox.classList.remove('active');
-      document.body.style.overflow = 'auto';
-    }
-  });
-}
-
-// ===== Preload Default Wishes =====
-function preloadDefaultWishes() {
-  const existingWishes = JSON.parse(localStorage.getItem('wedding_wishes') || '[]');
-  if (existingWishes.length === 0) {
-    const defaults = [
-      { name: 'Budi & Keluarga', message: 'Selamat menempuh hidup baru! Semoga menjadi keluarga yang sakinah, mawaddah, wa rahmah. Bahagia selalu! 💕', time: '28 Jul 2026, 14.30' },
-      { name: 'Dina Rahmawati', message: 'Happy wedding day! Semoga cinta kalian abadi selamanya. Kalian pasangan yang serasi! ✨', time: '27 Jul 2026, 09.15' },
-      { name: 'Andi Wijaya', message: 'Congratulations! Semoga pernikahan ini membawa keberkahan dan kebahagiaan yang tiada henti. Aamiin 🤲', time: '26 Jul 2026, 20.00' },
+  btn.addEventListener('click', () => {
+    const icsLines = [
+      'BEGIN:VCALENDAR',
+      'VERSION:2.0',
+      'PRODID:-//Undangan Pernikahan//Rizki & Euis//ID',
+      'CALSCALE:GREGORIAN',
+      'BEGIN:VEVENT',
+      'UID:resepsi-rizki-euis-20270116@invitation',
+      'DTSTAMP:20261216T000000Z',
+      'DTSTART:20270116T050000Z',
+      'DTEND:20270116T140000Z',
+      'SUMMARY:Resepsi Pernikahan Muhammad Rizki Vauzi & Euis Rasmanah',
+      'LOCATION:Gedung Anton Soedjarwo',
+      'DESCRIPTION:Resepsi Pernikahan Muhammad Rizki Vauzi & Euis Rasmanah (Sabtu, 16 Januari 2027 / 8 Syakban 1448 H, pukul 12:00 - 21:00 WIB) di Gedung Anton Soedjarwo.',
+      'END:VEVENT',
+      'END:VCALENDAR',
     ];
-    localStorage.setItem('wedding_wishes', JSON.stringify(defaults));
-    defaults.forEach(w => createWishCard(w.name, w.message, w.time));
-  }
-}
-preloadDefaultWishes();
 
-// ===== Keyboard escape for lightbox =====
-document.addEventListener('keydown', (e) => {
-  if (e.key === 'Escape' && lightbox.classList.contains('active')) {
-    lightbox.classList.remove('active');
-    document.body.style.overflow = 'auto';
+    const blob = new Blob([icsLines.join('\r\n')], { type: 'text/calendar;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = 'Resepsi-Rizki-Euis-16Jan2027.ics';
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    URL.revokeObjectURL(url);
+    showToast('Agenda Resepsi diunduh (.ics)');
+  });
+}
+
+/* ===== 9. Unified RSVP, Quick Prayer Chips & Wishes ===== */
+function initRsvpAndWishes() {
+  const form = document.getElementById('rsvp-form');
+  const feedback = document.getElementById('rsvp-feedback');
+  const resetBtn = document.getElementById('rsvp-reset-btn');
+  const guestsGroup = document.getElementById('guests-group');
+  const listEl = document.getElementById('wishes-list');
+  const countEl = document.getElementById('wishes-count');
+  const attendanceRadios = document.querySelectorAll('input[name="attendance"]');
+  const prayerChips = document.querySelectorAll('.prayer-chip');
+  const messageInput = document.getElementById('rsvp-message');
+
+  if (!form || !listEl) return;
+
+  prayerChips.forEach((chip) => {
+    chip.addEventListener('click', () => {
+      if (!messageInput) return;
+      messageInput.value = chip.dataset.prayer || '';
+      messageInput.focus();
+    });
+  });
+
+  attendanceRadios.forEach((radio) => {
+    radio.addEventListener('change', () => {
+      if (!guestsGroup) return;
+      guestsGroup.hidden = radio.value === 'Tidak Hadir' && radio.checked;
+    });
+  });
+
+  function readEntries() {
+    try {
+      const parsed = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+      return Array.isArray(parsed) ? parsed : [];
+    } catch {
+      return [];
+    }
   }
-});
+
+  function saveEntries(entries) {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(entries));
+  }
+
+  function renderWishes() {
+    const entries = readEntries();
+    listEl.innerHTML = '';
+
+    if (countEl) {
+      countEl.textContent = `${entries.length} Ucapan`;
+    }
+
+    if (entries.length === 0) {
+      const empty = document.createElement('div');
+      empty.className = 'wishes-empty';
+      empty.textContent = 'Belum ada ucapan yang masuk. Jadilah yang pertama menuliskan doa restu untuk kedua mempelai.';
+      listEl.appendChild(empty);
+      return;
+    }
+
+    const fragment = document.createDocumentFragment();
+    [...entries].reverse().forEach((item) => {
+      const card = document.createElement('article');
+      card.className = 'wish-card';
+
+      const meta = document.createElement('div');
+      meta.className = 'wish-meta';
+
+      const author = document.createElement('span');
+      author.className = 'wish-author';
+      author.textContent = item.name;
+
+      const badge = document.createElement('span');
+      badge.className = item.attendance === 'Tidak Hadir' ? 'wish-badge absent' : 'wish-badge';
+      badge.textContent =
+        item.attendance === 'Tidak Hadir'
+          ? 'Berhalangan'
+          : `Hadir (${item.guests || 1} orang)`;
+
+      meta.appendChild(author);
+      meta.appendChild(badge);
+
+      const body = document.createElement('p');
+      body.className = 'wish-body';
+      body.textContent = item.message;
+
+      const time = document.createElement('p');
+      time.className = 'wish-time';
+      time.textContent = item.time;
+
+      card.appendChild(meta);
+      card.appendChild(body);
+      card.appendChild(time);
+      fragment.appendChild(card);
+    });
+
+    listEl.appendChild(fragment);
+  }
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+
+    const nameInput = document.getElementById('rsvp-name');
+    const guestsInput = document.getElementById('rsvp-guests');
+    const checkedAttendance = document.querySelector('input[name="attendance"]:checked');
+
+    const name = nameInput?.value.trim() || '';
+    const message = messageInput?.value.trim() || '';
+    const attendance = checkedAttendance?.value || 'Hadir';
+    const guests = attendance === 'Tidak Hadir' ? 0 : Number(guestsInput?.value || 1);
+
+    if (!name || !message) {
+      showToast('Mohon lengkapi nama dan ucapan doa Anda.');
+      return;
+    }
+
+    const time = new Date().toLocaleString('id-ID', {
+      day: '2-digit',
+      month: 'short',
+      year: 'numeric',
+      hour: '2-digit',
+      minute: '2-digit',
+    });
+
+    const entries = readEntries();
+    entries.push({ name, attendance, guests, message, time });
+    saveEntries(entries);
+    renderWishes();
+
+    form.hidden = true;
+    if (feedback) feedback.hidden = false;
+    showToast('Konfirmasi & doa restu Anda telah tersimpan');
+  });
+
+  if (resetBtn) {
+    resetBtn.addEventListener('click', () => {
+      form.reset();
+      if (guestsGroup) guestsGroup.hidden = false;
+      form.hidden = false;
+      if (feedback) feedback.hidden = true;
+    });
+  }
+
+  renderWishes();
+}
+
+/* ===== 10. Toast Helper ===== */
+let toastTimer;
+function showToast(message) {
+  const toast = document.getElementById('toast');
+  if (!toast) return;
+  toast.textContent = message;
+  toast.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => {
+    toast.classList.remove('show');
+  }, 2800);
+}
