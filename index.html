@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Undangan Pernikahan Rizky & Anindya - 20 Desember 2026. Kami mengundang Anda untuk hadir dalam momen bahagia kami.">
+  <meta name="theme-color" content="#0a0a0f">
+  <meta property="og:title" content="Undangan Pernikahan Rizky & Anindya">
+  <meta property="og:description" content="Dengan memohon Rahmat dan Ridho Allah SWT, kami bermaksud mengundang Bapak/Ibu/Saudara/i untuk hadir dalam acara pernikahan kami.">
+  <meta property="og:type" content="website">
+  <title>Undangan Pernikahan - Rizky & Anindya</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body style="overflow: hidden;">
+
+  <!-- ===== Loading Screen ===== -->
+  <div id="loading-screen" class="loading-screen">
+    <div class="loading-ornament"></div>
+    <p class="loading-text">Rizky & Anindya</p>
+  </div>
+
+  <!-- ===== Particles Background ===== -->
+  <canvas id="particles-canvas"></canvas>
+
+  <!-- ===== Music Toggle ===== -->
+  <button id="music-toggle" class="music-toggle paused" aria-label="Toggle Music">
+    <span class="bar"></span>
+    <span class="bar"></span>
+    <span class="bar"></span>
+    <span class="bar"></span>
+    <span class="bar"></span>
+  </button>
+
+  <!-- ===== Navigation ===== -->
+  <nav class="nav-wrapper" id="nav-wrapper">
+    <div class="nav-inner">
+      <a href="#home" class="nav-link active">Home</a>
+      <a href="#couple" class="nav-link">Mempelai</a>
+      <a href="#events" class="nav-link">Acara</a>
+      <a href="#story" class="nav-link">Kisah</a>
+      <a href="#gallery" class="nav-link">Galeri</a>
+      <a href="#rsvp" class="nav-link">RSVP</a>
+      <a href="#wishes" class="nav-link">Ucapan</a>
+    </div>
+  </nav>
+
+  <!-- ===== Hero Section ===== -->
+  <section class="hero section" id="home">
+    <div class="hero-bg"></div>
+    <div class="hero-frame"></div>
+    <div class="hero-content">
+      <p class="hero-invite-text">The Wedding Of</p>
+      <div class="hero-couple-wrapper">
+        <h1 class="hero-name">Rizky</h1>
+        <span class="hero-ampersand">&</span>
+        <h1 class="hero-name">Anindya</h1>
+      </div>
+
+      <div class="ornament-divider" style="opacity: 0; animation: fadeIn 1s ease forwards 1.6s;">
+        <div class="line"></div>
+        <div class="diamond small"></div>
+        <div class="diamond"></div>
+        <div class="diamond small"></div>
+        <div class="line"></div>
+      </div>
+
+      <p class="hero-date">20 · 12 · 2026</p>
+      <p class="hero-location">The Grand Ballroom, Jakarta</p>
+    </div>
+
+    <div class="hero-scroll-indicator">
+      <span>Scroll</span>
+      <div class="scroll-line"></div>
+    </div>
+  </section>
+
+  <!-- ===== Countdown Section ===== -->
+  <section class="section countdown-section" id="countdown">
+    <div class="section-container">
+      <p class="section-label reveal">Menghitung Hari</p>
+      <h2 class="section-title reveal reveal-delay-1">Menuju Hari Bahagia</h2>
+      <div class="ornament-divider reveal reveal-delay-2">
+        <div class="line"></div>
+        <div class="diamond small"></div>
+        <div class="diamond"></div>
+        <div class="diamond small"></div>
+        <div class="line"></div>
+      </div>
+      <br>
+      <div class="countdown-grid reveal reveal-delay-3">
+        <div class="countdown-item">
+          <div class="countdown-number" id="countdown-days">0</div>
+          <div class="countdown-label">Hari</div>
+        </div>
+        <div class="countdown-item">
+          <div class="countdown-number" id="countdown-hours">0</div>
+          <div class="countdown-label">Jam</div>
+        </div>
+        <div class="countdown-item">
+          <div class="countdown-number" id="countdown-minutes">0</div>
+          <div class="countdown-label">Menit</div>
+        </div>
+        <div class="countdown-item">
+          <div class="countdown-number" id="countdown-seconds">0</div>
+          <div class="countdown-label">Detik</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Couple Section ===== -->
+  <section class="section couple-section" id="couple">
+    <div class="section-container">
+      <p class="section-label reveal">Bismillahirrahmanirrahim</p>
+      <h2 class="section-title reveal reveal-delay-1">Mempelai</h2>
+      <p class="section-subtitle reveal reveal-delay-2">
+        Dengan memohon Rahmat dan Ridho Allah SWT, kami bermaksud mengundang Bapak/Ibu/Saudara/i untuk hadir dalam acara pernikahan kami.
+      </p>
+
+      <div class="couple-profiles">
+        <!-- Groom -->
+        <div class="couple-profile reveal">
+          <div class="couple-photo-wrapper">
+            <div class="couple-photo-frame">
+              <img src="images/groom.png" alt="Rizky Pratama Putra" class="couple-photo">
+            </div>
+          </div>
+          <h3 class="couple-name">Rizky</h3>
+          <p class="couple-fullname">Rizky Pratama Putra</p>
+          <p class="couple-desc">Putra dari<br>Bpk. Hadi Susanto &<br>Ibu Sri Wahyuni</p>
+        </div>
+
+        <!-- Heart -->
+        <div class="couple-heart reveal reveal-delay-2">♥</div>
+
+        <!-- Bride -->
+        <div class="couple-profile reveal reveal-delay-3">
+          <div class="couple-photo-wrapper">
+            <div class="couple-photo-frame">
+              <img src="images/bride.png" alt="Anindya Cahya Putri" class="couple-photo">
+            </div>
+          </div>
+          <h3 class="couple-name">Anindya</h3>
+          <p class="couple-fullname">Anindya Cahya Putri</p>
+          <p class="couple-desc">Putri dari<br>Bpk. Ahmad Fauzi &<br>Ibu Ratna Dewi</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Quote Section ===== -->
+  <section class="section quote-section">
+    <div class="section-container">
+      <div class="quote-icon reveal">"</div>
+      <p class="quote-text reveal reveal-delay-1">
+        Dan di antara tanda-tanda kekuasaan-Nya ialah Dia menciptakan untukmu pasangan hidup dari jenismu sendiri, supaya kamu cenderung dan merasa tenteram kepadanya, dan dijadikan-Nya di antaramu rasa kasih dan sayang.
+      </p>
+      <div class="ornament-divider reveal reveal-delay-2">
+        <div class="line"></div>
+        <div class="diamond small"></div>
+        <div class="diamond"></div>
+        <div class="diamond small"></div>
+        <div class="line"></div>
+      </div>
+      <p class="quote-source reveal reveal-delay-3">— QS. Ar-Rum: 21 —</p>
+    </div>
+  </section>
+
+  <!-- ===== Events Section ===== -->
+  <section class="section events-section" id="events">
+    <div class="section-container">
+      <p class="section-label reveal">Save The Date</p>
+      <h2 class="section-title reveal reveal-delay-1">Acara Pernikahan</h2>
+      <p class="section-subtitle reveal reveal-delay-2">
+        Dengan penuh sukacita, kami mengundang kehadiran Anda untuk menjadi saksi hari bahagia kami.
+      </p>
+
+      <div class="events-grid">
+        <!-- Akad Nikah -->
+        <div class="event-card reveal">
+          <div class="event-icon">💍</div>
+          <h3 class="event-title">Akad Nikah</h3>
+          <div class="event-detail">
+            <span class="event-detail-icon">📅</span>
+            <span>Minggu, 20 Desember 2026</span>
+          </div>
+          <div class="event-detail">
+            <span class="event-detail-icon">🕐</span>
+            <span>10:00 WIB</span>
+          </div>
+          <div class="event-detail">
+            <span class="event-detail-icon">📍</span>
+            <span>The Grand Ballroom</span>
+          </div>
+          <div class="event-detail" style="font-size: 0.9rem; color: var(--color-text-muted);">
+            <span>Jl. Sudirman No. 88, Jakarta Selatan</span>
+          </div>
+          <button class="event-map-btn" onclick="window.open('https://maps.google.com', '_blank')">
+            🗺️ Lihat Peta
+          </button>
+        </div>
+
+        <!-- Resepsi -->
+        <div class="event-card reveal reveal-delay-2">
+          <div class="event-icon">🎊</div>
+          <h3 class="event-title">Resepsi</h3>
+          <div class="event-detail">
+            <span class="event-detail-icon">📅</span>
+            <span>Minggu, 20 Desember 2026</span>
+          </div>
+          <div class="event-detail">
+            <span class="event-detail-icon">🕐</span>
+            <span>12:00 - 15:00 WIB</span>
+          </div>
+          <div class="event-detail">
+            <span class="event-detail-icon">📍</span>
+            <span>The Grand Ballroom</span>
+          </div>
+          <div class="event-detail" style="font-size: 0.9rem; color: var(--color-text-muted);">
+            <span>Jl. Sudirman No. 88, Jakarta Selatan</span>
+          </div>
+          <button class="event-map-btn" onclick="window.open('https://maps.google.com', '_blank')">
+            🗺️ Lihat Peta
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Love Story Section ===== -->
+  <section class="section story-section" id="story">
+    <div class="section-container">
+      <p class="section-label reveal">Our Journey</p>
+      <h2 class="section-title reveal reveal-delay-1">Kisah Cinta Kami</h2>
+      <p class="section-subtitle reveal reveal-delay-2">
+        Setiap kisah cinta itu indah, tapi kisah kami adalah favorit kami.
+      </p>
+
+      <div class="timeline">
+        <div class="timeline-item reveal">
+          <div class="timeline-dot"></div>
+          <div class="timeline-content">
+            <p class="timeline-date">Januari 2020</p>
+            <h4 class="timeline-title">Pertama Kali Bertemu</h4>
+            <p class="timeline-desc">Kami pertama kali bertemu di sebuah acara kampus. Saat itu, tatapan mata pertama membawa keajaiban yang tak terduga.</p>
+          </div>
+        </div>
+
+        <div class="timeline-item reveal">
+          <div class="timeline-dot"></div>
+          <div class="timeline-content">
+            <p class="timeline-date">Juni 2020</p>
+            <h4 class="timeline-title">Mulai Dekat</h4>
+            <p class="timeline-desc">Dari sekadar teman, kami mulai sering menghabiskan waktu bersama. Obrolan yang tak pernah ada habisnya menjadi awal dari segalanya.</p>
+          </div>
+        </div>
+
+        <div class="timeline-item reveal">
+          <div class="timeline-dot"></div>
+          <div class="timeline-content">
+            <p class="timeline-date">Desember 2020</p>
+            <h4 class="timeline-title">Resmi Berpacaran</h4>
+            <p class="timeline-desc">Di malam pergantian tahun, kami memutuskan untuk memulai hubungan. Sebuah keputusan yang mengubah hidup kami.</p>
+          </div>
+        </div>
+
+        <div class="timeline-item reveal">
+          <div class="timeline-dot"></div>
+          <div class="timeline-content">
+            <p class="timeline-date">Agustus 2025</p>
+            <h4 class="timeline-title">Lamaran</h4>
+            <p class="timeline-desc">Di bawah langit bertabur bintang, sebuah pertanyaan sederhana yang dijawab dengan air mata bahagia. "Maukah kamu menikah denganku?"</p>
+          </div>
+        </div>
+
+        <div class="timeline-item reveal">
+          <div class="timeline-dot"></div>
+          <div class="timeline-content">
+            <p class="timeline-date">Desember 2026</p>
+            <h4 class="timeline-title">Hari Pernikahan</h4>
+            <p class="timeline-desc">Hari yang paling kami nantikan akhirnya tiba. Awal dari cerita baru yang akan kami tulis bersama selamanya.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Gallery Section ===== -->
+  <section class="section gallery-section" id="gallery">
+    <div class="section-container">
+      <p class="section-label reveal">Precious Moments</p>
+      <h2 class="section-title reveal reveal-delay-1">Galeri Foto</h2>
+      <p class="section-subtitle reveal reveal-delay-2">
+        Momen-momen berharga yang kami abadikan bersama.
+      </p>
+
+      <div class="gallery-grid reveal reveal-delay-3">
+        <div class="gallery-item">
+          <img src="images/hero.png" alt="Momen Romantis">
+          <div class="gallery-overlay"><span>Momen Romantis</span></div>
+        </div>
+        <div class="gallery-item">
+          <img src="images/venue.png" alt="Venue Pernikahan">
+          <div class="gallery-overlay"><span>Venue Pernikahan</span></div>
+        </div>
+        <div class="gallery-item">
+          <img src="images/rings.png" alt="Cincin Pernikahan">
+          <div class="gallery-overlay"><span>Cincin Pernikahan</span></div>
+        </div>
+        <div class="gallery-item">
+          <img src="images/bouquet.png" alt="Bunga Pengantin">
+          <div class="gallery-overlay"><span>Bunga Pengantin</span></div>
+        </div>
+        <div class="gallery-item">
+          <img src="images/cake.png" alt="Kue Pernikahan">
+          <div class="gallery-overlay"><span>Kue Pernikahan</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Lightbox ===== -->
+  <div class="lightbox" id="lightbox">
+    <span class="lightbox-close">✕</span>
+    <img id="lightbox-img" src="" alt="Gallery Image">
+  </div>
+
+  <!-- ===== RSVP Section ===== -->
+  <section class="section rsvp-section" id="rsvp">
+    <div class="section-container">
+      <p class="section-label reveal">Konfirmasi Kehadiran</p>
+      <h2 class="section-title reveal reveal-delay-1">RSVP</h2>
+      <p class="section-subtitle reveal reveal-delay-2">
+        Kehadiran Anda merupakan anugerah terindah bagi kami. Mohon konfirmasi kehadiran Anda.
+      </p>
+
+      <div class="rsvp-form-wrapper reveal reveal-delay-3">
+        <form id="rsvp-form">
+          <div class="form-group">
+            <label class="form-label" for="rsvp-name">Nama Lengkap</label>
+            <input type="text" class="form-input" id="rsvp-name" name="name" placeholder="Masukkan nama lengkap Anda" required>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Konfirmasi Kehadiran</label>
+            <div class="form-radio-group">
+              <label class="form-radio">
+                <input type="radio" name="attendance" value="hadir" required>
+                <span class="radio-custom"></span>
+                <span class="radio-label">Hadir</span>
+              </label>
+              <label class="form-radio">
+                <input type="radio" name="attendance" value="tidak-hadir">
+                <span class="radio-custom"></span>
+                <span class="radio-label">Tidak Hadir</span>
+              </label>
+              <label class="form-radio">
+                <input type="radio" name="attendance" value="mungkin">
+                <span class="radio-custom"></span>
+                <span class="radio-label">Mungkin</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="rsvp-guests">Jumlah Tamu</label>
+            <select class="form-select" id="rsvp-guests" name="guests">
+              <option value="1">1 Orang</option>
+              <option value="2" selected>2 Orang</option>
+              <option value="3">3 Orang</option>
+              <option value="4">4 Orang</option>
+              <option value="5">5 Orang</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="rsvp-message">Ucapan & Doa</label>
+            <textarea class="form-textarea" id="rsvp-message" name="message" placeholder="Tuliskan ucapan dan doa terbaik Anda..."></textarea>
+          </div>
+
+          <button type="submit" class="submit-btn" id="submit-rsvp">
+            <span>Kirim Konfirmasi</span>
+          </button>
+        </form>
+
+        <div id="rsvp-success" class="rsvp-success">
+          <div class="success-icon">💌</div>
+          <h3>Terima Kasih!</h3>
+          <p>Konfirmasi kehadiran Anda telah kami terima dengan baik.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Gift / Amplop Digital Section ===== -->
+  <section class="section gift-section" id="gift">
+    <div class="section-container">
+      <p class="section-label reveal">Wedding Gift</p>
+      <h2 class="section-title reveal reveal-delay-1">Amplop Digital</h2>
+      <p class="section-subtitle reveal reveal-delay-2">
+        Doa restu Anda merupakan karunia yang sangat berarti bagi kami. Namun jika Anda ingin memberikan tanda kasih, kami menyediakan amplop digital berikut.
+      </p>
+
+      <div class="gift-cards">
+        <div class="gift-card reveal">
+          <div class="gift-icon">🏦</div>
+          <h4 class="gift-bank">Bank BCA</h4>
+          <p class="gift-account">8720 1234 5678</p>
+          <p class="gift-name">a.n. Rizky Pratama Putra</p>
+          <button class="copy-btn" onclick="copyToClipboard('8720 1234 5678', this)">📋 Salin</button>
+        </div>
+        <div class="gift-card reveal reveal-delay-2">
+          <div class="gift-icon">🏦</div>
+          <h4 class="gift-bank">Bank Mandiri</h4>
+          <p class="gift-account">1300 9876 5432</p>
+          <p class="gift-name">a.n. Anindya Cahya Putri</p>
+          <button class="copy-btn" onclick="copyToClipboard('1300 9876 5432', this)">📋 Salin</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Wishes Section ===== -->
+  <section class="section wishes-section" id="wishes">
+    <div class="section-container">
+      <p class="section-label reveal">Wedding Wishes</p>
+      <h2 class="section-title reveal reveal-delay-1">Ucapan & Doa</h2>
+      <p class="section-subtitle reveal reveal-delay-2">
+        Kirimkan ucapan dan doa terbaik untuk kedua mempelai.
+      </p>
+
+      <form class="wishes-form reveal reveal-delay-3" id="wishes-form">
+        <input type="text" class="form-input" name="wish-name" placeholder="Nama Anda" required>
+        <textarea class="form-textarea" name="wish-message" placeholder="Tuliskan ucapan & doa Anda..." required></textarea>
+        <button type="submit" class="submit-btn">
+          <span>Kirim Ucapan</span>
+        </button>
+      </form>
+
+      <div class="wishes-list reveal" id="wishes-list">
+        <!-- Wishes will be dynamically inserted here -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Footer ===== -->
+  <footer class="footer">
+    <div class="ornament-divider" style="margin-bottom: 30px;">
+      <div class="line"></div>
+      <div class="diamond small"></div>
+      <div class="diamond"></div>
+      <div class="diamond small"></div>
+      <div class="line"></div>
+    </div>
+    <h3 class="footer-names">Rizky & Anindya</h3>
+    <p class="footer-thankyou">
+      Merupakan suatu kehormatan dan kebahagiaan bagi kami<br>
+      apabila Bapak/Ibu/Saudara/i berkenan hadir<br>
+      untuk memberikan doa restu kepada kami.
+    </p>
+    <div class="ornament-divider" style="margin: 30px auto;">
+      <div class="line"></div>
+      <div class="diamond small"></div>
+      <div class="diamond"></div>
+      <div class="diamond small"></div>
+      <div class="line"></div>
+    </div>
+    <p class="footer-credit">
+      Wassalamu'alaikum Warahmatullahi Wabarakatuh
+    </p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
