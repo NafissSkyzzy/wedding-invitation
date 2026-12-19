@@ -5,6 +5,10 @@
 const RECEPTION_TARGET = new Date('2027-01-16T12:00:00+07:00');
 const STORAGE_KEY = 'mrv_er_wedding_wishes_v1';
 
+/* Tempel URL Web App dari Google Apps Script di sini (berakhiran /exec).
+   Kosong = mode lokal (tersimpan di browser saja, untuk uji coba). */
+const SHEETS_ENDPOINT = 'https://script.google.com/macros/s/AKfycbxxzfriFPSxCAsRXu2-G1ImBp4a7t9DFh9Mj2TjmPrvafOqLPCumoNEVjYqgDeQMOt8Ew/exec';
+
 document.addEventListener('DOMContentLoaded', () => {
   initGuestGreeting();
   initEnvelopeExperience();
@@ -171,40 +175,59 @@ function initAmbientGoldParticles() {
     }
 
     reset(initial = false) {
+      // z: 0 = far (small, slow, faint)  ->  1 = near (big, fast, vivid)
+      this.z = Math.random();
+      const depthScale = 0.55 + this.z * 1.1;
       this.x = Math.random() * canvas.width;
-      this.y = initial ? Math.random() * canvas.height : -18;
-      this.w = Math.random() * 5.5 + 4.5;
+      this.y = initial ? Math.random() * canvas.height : -24;
+      this.w = (Math.random() * 5.5 + 4.5) * depthScale;
       this.h = this.w * (Math.random() * 0.35 + 0.55);
-      this.vy = Math.random() * 0.55 + 0.32;
+      this.vy = (Math.random() * 0.55 + 0.32) * (0.6 + this.z * 0.9);
       this.vx = (Math.random() - 0.35) * 0.35;
       this.swayAmp = Math.random() * 0.45 + 0.2;
       this.swayPhase = Math.random() * Math.PI * 2;
       this.angle = Math.random() * Math.PI * 2;
       this.spin = (Math.random() - 0.5) * 0.025;
-      this.alpha = Math.random() * 0.38 + 0.2;
+      // 3D tumble: petal flips around its own axis
+      this.flip = Math.random() * Math.PI * 2;
+      this.flipSpeed = 0.018 + Math.random() * 0.04;
+      this.alpha = (Math.random() * 0.3 + 0.22) * (0.55 + this.z * 0.6);
       this.rgb = PETAL_PALETTES[Math.floor(Math.random() * PETAL_PALETTES.length)];
     }
 
     update() {
       this.swayPhase += 0.02;
+      this.flip += this.flipSpeed;
       this.x += this.vx + Math.sin(this.swayPhase) * this.swayAmp;
       this.y += this.vy;
       this.angle += this.spin;
-      if (this.y > canvas.height + 22 || this.x < -30 || this.x > canvas.width + 30) {
+      if (this.y > canvas.height + 26 || this.x < -34 || this.x > canvas.width + 34) {
         this.reset(false);
       }
     }
 
     draw() {
+      const f = Math.cos(this.flip);            // -1..1, width squash = fake 3D rotation
+      const face = Math.abs(f);
+      const a = Math.min(1, this.alpha * (0.55 + 0.45 * face)); // edge-on petals fade
       ctx.save();
       ctx.translate(this.x, this.y);
       ctx.rotate(this.angle);
-      ctx.fillStyle = `rgba(${this.rgb}, ${this.alpha})`;
+      ctx.scale(Math.max(0.12, face), 1);
       ctx.beginPath();
       ctx.moveTo(0, -this.h);
       ctx.bezierCurveTo(this.w, -this.h * 0.5, this.w, this.h * 0.8, 0, this.h);
       ctx.bezierCurveTo(-this.w, this.h * 0.8, -this.w, -this.h * 0.5, 0, -this.h);
+      // soft volume: bright centre, warm shaded rim; back side (f<0) is slightly darker
+      const g = ctx.createRadialGradient(-this.w * 0.2, -this.h * 0.3, 0, 0, 0, this.h * 1.1);
+      const shade = f < 0 ? 0.82 : 1;
+      g.addColorStop(0, `rgba(255, 252, 240, ${a})`);
+      g.addColorStop(1, `rgba(${this.rgb.split(',').map((n) => Math.round(Number(n) * shade)).join(',')}, ${a})`);
+      ctx.fillStyle = g;
       ctx.fill();
+      ctx.lineWidth = 0.6;
+      ctx.strokeStyle = `rgba(188, 145, 61, ${a * 0.5})`;
+      ctx.stroke();
       ctx.restore();
     }
   }
@@ -533,7 +556,9 @@ function initRsvpAndWishes() {
     });
   });
 
-  function readEntries() {
+  let entries = [];
+
+  function readLocal() {
     try {
       const parsed = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
       return Array.isArray(parsed) ? parsed : [];
@@ -542,12 +567,59 @@ function initRsvpAndWishes() {
     }
   }
 
-  function saveEntries(entries) {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(entries));
+  function saveLocal(list) {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+    } catch {
+      /* penyimpanan penuh / diblokir: abaikan */
+    }
+  }
+
+  function formatTime(item) {
+    const src = item.ts || item.time;
+    const d = new Date(src);
+    if (item.ts && !Number.isNaN(d.getTime())) {
+      return d.toLocaleString('id-ID', {
+        day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit',
+      });
+    }
+    return item.time || '';
+  }
+
+  async function loadEntries() {
+    if (!SHEETS_ENDPOINT) {
+      entries = readLocal();
+      renderWishes();
+      return;
+    }
+    try {
+      const res = await fetch(SHEETS_ENDPOINT, { cache: 'no-store' });
+      const data = await res.json();
+      entries = Array.isArray(data.entries) ? data.entries : [];
+    } catch {
+      entries = readLocal();
+    }
+    renderWishes();
+  }
+
+  async function sendEntry(entry) {
+    if (!SHEETS_ENDPOINT) {
+      const list = readLocal();
+      list.push(entry);
+      saveLocal(list);
+      return true;
+    }
+    // text/plain = "simple request", menghindari preflight CORS yang tidak didukung Apps Script
+    const res = await fetch(SHEETS_ENDPOINT, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify(entry),
+    });
+    const data = await res.json();
+    return Boolean(data && data.ok);
   }
 
   function renderWishes() {
-    const entries = readEntries();
     listEl.innerHTML = '';
 
     if (countEl) {
@@ -590,7 +662,7 @@ function initRsvpAndWishes() {
 
       const time = document.createElement('p');
       time.className = 'wish-time';
-      time.textContent = item.time;
+      time.textContent = formatTime(item);
 
       card.appendChild(meta);
       card.appendChild(body);
@@ -601,15 +673,19 @@ function initRsvpAndWishes() {
     listEl.appendChild(fragment);
   }
 
-  form.addEventListener('submit', (e) => {
+  let sending = false;
+
+  form.addEventListener('submit', async (e) => {
     e.preventDefault();
+    if (sending) return;
 
     const nameInput = document.getElementById('rsvp-name');
     const guestsInput = document.getElementById('rsvp-guests');
+    const honeypot = form.querySelector('input[name="website"]');
     const checkedAttendance = document.querySelector('input[name="attendance"]:checked');
 
-    const name = nameInput?.value.trim() || '';
-    const message = messageInput?.value.trim() || '';
+    const name = nameInput?.value.trim().slice(0, 80) || '';
+    const message = messageInput?.value.trim().slice(0, 500) || '';
     const attendance = checkedAttendance?.value || 'Hadir';
     const guests = attendance === 'Tidak Hadir' ? 0 : Number(guestsInput?.value || 1);
 
@@ -618,22 +694,30 @@ function initRsvpAndWishes() {
       return;
     }
 
-    const time = new Date().toLocaleString('id-ID', {
-      day: '2-digit',
-      month: 'short',
-      year: 'numeric',
-      hour: '2-digit',
-      minute: '2-digit',
-    });
+    const submitBtn = form.querySelector('button[type="submit"]');
+    const label = submitBtn?.querySelector('span');
+    const labelDefault = label?.textContent || '';
+    sending = true;
+    if (submitBtn) submitBtn.disabled = true;
+    if (label) label.textContent = 'Mengirim...';
 
-    const entries = readEntries();
-    entries.push({ name, attendance, guests, message, time });
-    saveEntries(entries);
-    renderWishes();
+    const entry = { name, attendance, guests, message, ts: new Date().toISOString(), website: honeypot?.value || '' };
 
-    form.hidden = true;
-    if (feedback) feedback.hidden = false;
-    showToast('Konfirmasi & doa restu Anda telah tersimpan');
+    try {
+      const ok = await sendEntry(entry);
+      if (!ok) throw new Error('rejected');
+      entries.push(entry);
+      renderWishes();
+      form.hidden = true;
+      if (feedback) feedback.hidden = false;
+      showToast('Konfirmasi & doa restu Anda telah terkirim');
+    } catch {
+      showToast('Gagal mengirim. Periksa koneksi lalu coba lagi.');
+    } finally {
+      sending = false;
+      if (submitBtn) submitBtn.disabled = false;
+      if (label) label.textContent = labelDefault;
+    }
   });
 
   if (resetBtn) {
@@ -645,7 +729,7 @@ function initRsvpAndWishes() {
     });
   }
 
-  renderWishes();
+  loadEntries();
 }
 
 /* ===== 10. Galeri Prewedding Lightbox ===== */

@@ -1,0 +1,189 @@
+/* ==========================================================================
+   DEPTH LAYER — membuat elemen terasa 3D & hidup
+   Dimuat SETELAH style.css (menimpa hanya bila perlu)
+   ========================================================================== */
+
+/* ---------- 1. Parallax florals (JS mengisi property `translate`) ---------- */
+[data-depth] {
+  will-change: translate;
+}
+/* sedikit diperbesar agar tepi sudut tidak terlihat celah saat bergeser */
+[data-depth].tl, [data-depth].tr, [data-depth].bl, [data-depth].br,
+.stage-floral[data-depth], .corner-garland[data-depth], .section-floral[data-depth] {
+  scale: 1.12;
+}
+.hero-photo-bg[data-depth] { scale: 1.1; }
+
+/* Napas / goyang halus (pakai property `rotate`, tidak bentrok dengan mirror transform) */
+@keyframes petalBreath {
+  0%, 100% { rotate: 0deg; }
+  50%      { rotate: 1.6deg; }
+}
+@keyframes sprayDrift {
+  0%, 100% { rotate: -1.2deg; }
+  50%      { rotate: 1.4deg; }
+}
+@keyframes floatY {
+  0%, 100% { translate: 0 0; }
+  50%      { translate: 0 -9px; }
+}
+@keyframes foilSweep {
+  0%   { background-position: 0% 50%; }
+  100% { background-position: 200% 50%; }
+}
+@keyframes sheen {
+  0%, 55% { transform: translateX(-130%) skewX(-18deg); }
+  100%    { transform: translateX(260%)  skewX(-18deg); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .corner-garland.tr, .corner-garland.bl, .corner-garland.br,
+  .stage-floral.top-right, .stage-floral.bottom-left, .stage-floral.bottom-right,
+  .section-floral.tr, .section-floral.bl, .section-floral.br,
+  .hero-card-flower, .folio-floral {
+    animation: petalBreath 8s ease-in-out infinite;
+    animation-delay: calc(var(--i, 0) * -1.7s);
+  }
+  .side-spray { animation: sprayDrift 9s ease-in-out infinite; }
+  .side-spray.right { animation-delay: -4s; }
+  .envelope-wrapper { animation: floatY 5.5s ease-in-out infinite; }
+}
+
+/* ---------- 2. Kartu 3D: tilt mengikuti kursor + kilau (glare) ---------- */
+.tilt { --rx: 0deg; --ry: 0deg; --lift: 0px; }
+
+.tilt.tilt-live {
+  transform: perspective(1000px) rotateX(var(--rx)) rotateY(var(--ry)) translate3d(0, var(--lift), 0);
+  transition: transform 0.7s var(--ease-royal), opacity 0.75s var(--ease-royal), box-shadow 0.4s ease;
+  transition-delay: 0s;
+}
+.tilt.tilt-live.tilt-active {
+  --lift: -6px;
+  transition: transform 0.12s ease-out, opacity 0.75s var(--ease-royal), box-shadow 0.4s ease;
+}
+
+.tilt-glare {
+  position: absolute !important;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: 6;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  background: radial-gradient(circle at var(--gx, 50%) var(--gy, 50%),
+    rgba(255, 247, 214, 0.65) 0%, rgba(255, 247, 214, 0.18) 28%, transparent 56%);
+  mix-blend-mode: soft-light;
+}
+.tilt-active > .tilt-glare { opacity: 1; }
+
+/* Lapisan kedalaman di dalam kartu (muncul "mengambang" saat dimiringkan) */
+.person-card.tilt,
+.hero-arch-card.tilt,
+.gallery-card.tilt { transform-style: preserve-3d; }
+
+.person-card .card-floral-crown  { transform: translateZ(64px); }
+.person-card .person-wreath      { transform: translateZ(48px); }
+.person-card .person-name        { transform: translateZ(32px); }
+.person-card .person-parents     { transform: translateZ(18px); }
+
+.hero-arch-card .arch-top-finial   { transform: translateZ(70px); }
+.hero-arch-card .hero-bismillah    { transform: translateZ(40px); }
+.hero-arch-card .hero-couple-title { transform: translateZ(46px); }
+.hero-arch-card .hero-meta-emerald { transform: translateZ(26px); }
+.hero-arch-card .hero-actions      { transform: translateZ(34px); }
+
+.gallery-card .gallery-caption { transform: translateZ(30px); }
+.gallery-card .gallery-zoom-btn { transform: translateZ(40px); }
+
+/* ---------- 3. Tinta emas "foil" + efek letterpress ---------- */
+.couple-and,
+.amp-inline {
+  background: linear-gradient(110deg, #8B651E 0%, #F7E5AC 30%, #BC913D 50%, #F7E5AC 70%, #8B651E 100%);
+  background-size: 220% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  filter: drop-shadow(0 2px 2px rgba(60, 40, 8, 0.25));
+}
+@media (prefers-reduced-motion: no-preference) {
+  .couple-and, .amp-inline { animation: foilSweep 7s linear infinite; }
+}
+
+.couple-first, .couple-second, .person-name, .section-heading, .event-name {
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.65), 0 3px 8px rgba(24, 62, 43, 0.22);
+}
+.light-on-green .section-heading,
+.event-featured .event-name,
+.invitees-title, .band-title, .footer-couple {
+  text-shadow: 0 2px 0 rgba(10, 35, 24, 0.35), 0 6px 16px rgba(0, 0, 0, 0.35);
+}
+
+/* ---------- 4. Tombol timbul + kilap (sheen) ---------- */
+.btn-gold, .btn-emerald-gold, .wax-cta-pill, .copy-account-btn {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+.btn-gold, .wax-cta-pill, .copy-account-btn {
+  box-shadow:
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.7),
+    inset 0 -3px 6px rgba(120, 80, 10, 0.38),
+    0 12px 24px -8px rgba(0, 0, 0, 0.5);
+}
+.btn-emerald-gold {
+  box-shadow:
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.28),
+    inset 0 -3px 6px rgba(0, 0, 0, 0.3),
+    0 12px 24px -10px rgba(12, 33, 23, 0.6);
+}
+.btn-gold::after, .btn-emerald-gold::after, .wax-cta-pill::after, .copy-account-btn::after {
+  content: '';
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 38%;
+  z-index: -1;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.55), transparent);
+  transform: translateX(-130%) skewX(-18deg);
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .btn-gold::after, .btn-emerald-gold::after, .wax-cta-pill::after, .copy-account-btn::after {
+    animation: sheen 4.2s ease-in-out infinite;
+  }
+}
+.btn-gold:active, .btn-emerald-gold:active, .wax-cta-pill:active, .copy-account-btn:active {
+  transform: translateY(1px) scale(0.98);
+}
+
+/* ---------- 5. Segel lilin: lebih timbul ---------- */
+.wax-seal-disc {
+  box-shadow:
+    0 14px 26px rgba(0, 0, 0, 0.5),
+    0 3px 0 #6B4A12,
+    inset 0 3px 6px rgba(255, 255, 255, 0.7),
+    inset 0 -6px 10px rgba(85, 58, 12, 0.65);
+}
+.wax-monogram {
+  text-shadow: 0 1px 0 rgba(255, 240, 200, 0.7), 0 -1px 0 rgba(60, 40, 6, 0.55);
+}
+
+/* Amplop: bayangan dinamis mengikuti kemiringan */
+.envelope-wrapper { --rx: 0deg; --ry: 0deg; }
+.envelope-wrapper .envelope-box {
+  transform: rotateX(var(--rx)) rotateY(var(--ry));
+  transition: transform 0.25s ease-out;
+}
+
+/* ---------- 6. Kartu kaca / medalion timbul ---------- */
+.rings-medallion,
+.person-wreath,
+.event-icon-crest {
+  filter: drop-shadow(0 8px 10px rgba(18, 52, 35, 0.35));
+}
+
+/* Mobile: matikan yang berat */
+@media (max-width: 720px), (hover: none) {
+  .tilt.tilt-live { transform: none; }
+  .tilt-glare { display: none; }
+}
