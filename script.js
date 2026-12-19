@@ -12,6 +12,8 @@ document.addEventListener('DOMContentLoaded', () => {
   initCountdown();
   initNavigation();
   initScrollReveal();
+  initScrollWidgets();
+  initGalleryLightbox();
   initCopyAccount();
   initCalendarDownload();
   initRsvpAndWishes();
@@ -57,6 +59,7 @@ function initEnvelopeExperience() {
     isOpening = true;
 
     box.classList.add('opening');
+    window.dispatchEvent(new CustomEvent('wedding:envelope-open'));
 
     // After flap opens & letter slides up, reveal the full invitation
     setTimeout(() => {
@@ -95,7 +98,7 @@ function initEnvelopeExperience() {
   }
 }
 
-/* ===== 3. Ambient Golden Shimmer Particles ===== */
+/* ===== 3. Ambient Golden Shimmer & Drifting Wedding Petals ===== */
 function initAmbientGoldParticles() {
   const canvas = document.getElementById('ambient-canvas');
   if (!canvas) return;
@@ -104,7 +107,9 @@ function initAmbientGoldParticles() {
   const ctx = canvas.getContext('2d');
   if (!ctx) return;
 
-  let motes = [];
+  const motes = [];
+  const petals = [];
+  const bursts = [];
 
   function resize() {
     canvas.width = window.innerWidth;
@@ -122,11 +127,11 @@ function initAmbientGoldParticles() {
     reset(initial = false) {
       this.x = Math.random() * canvas.width;
       this.y = initial ? Math.random() * canvas.height : canvas.height + 12;
-      this.size = Math.random() * 2.2 + 0.8;
-      this.vy = -(Math.random() * 0.35 + 0.14);
+      this.size = Math.random() * 2.4 + 0.9;
+      this.vy = -(Math.random() * 0.36 + 0.14);
       this.vx = (Math.random() - 0.5) * 0.24;
-      this.alpha = Math.random() * 0.45 + 0.12;
-      this.isDiamond = Math.random() > 0.72;
+      this.alpha = Math.random() * 0.48 + 0.16;
+      this.isDiamond = Math.random() > 0.68;
     }
 
     update() {
@@ -139,7 +144,7 @@ function initAmbientGoldParticles() {
 
     draw() {
       ctx.save();
-      ctx.fillStyle = `rgba(241, 220, 159, ${this.alpha})`;
+      ctx.fillStyle = `rgba(250, 240, 202, ${this.alpha})`;
       if (this.isDiamond) {
         ctx.translate(this.x, this.y);
         ctx.rotate(Math.PI / 4);
@@ -153,16 +158,132 @@ function initAmbientGoldParticles() {
     }
   }
 
-  const count = Math.min(48, Math.floor((canvas.width * canvas.height) / 26000));
-  for (let i = 0; i < count; i++) {
+  const PETAL_PALETTES = [
+    '255, 253, 246', // Jasmine ivory
+    '250, 240, 202', // Sunlit champagne
+    '245, 224, 179', // Warm gold petal
+    '221, 240, 227', // Soft sage leaf
+  ];
+
+  class FlowerPetal {
+    constructor(initial = true) {
+      this.reset(initial);
+    }
+
+    reset(initial = false) {
+      this.x = Math.random() * canvas.width;
+      this.y = initial ? Math.random() * canvas.height : -18;
+      this.w = Math.random() * 5.5 + 4.5;
+      this.h = this.w * (Math.random() * 0.35 + 0.55);
+      this.vy = Math.random() * 0.55 + 0.32;
+      this.vx = (Math.random() - 0.35) * 0.35;
+      this.swayAmp = Math.random() * 0.45 + 0.2;
+      this.swayPhase = Math.random() * Math.PI * 2;
+      this.angle = Math.random() * Math.PI * 2;
+      this.spin = (Math.random() - 0.5) * 0.025;
+      this.alpha = Math.random() * 0.38 + 0.2;
+      this.rgb = PETAL_PALETTES[Math.floor(Math.random() * PETAL_PALETTES.length)];
+    }
+
+    update() {
+      this.swayPhase += 0.02;
+      this.x += this.vx + Math.sin(this.swayPhase) * this.swayAmp;
+      this.y += this.vy;
+      this.angle += this.spin;
+      if (this.y > canvas.height + 22 || this.x < -30 || this.x > canvas.width + 30) {
+        this.reset(false);
+      }
+    }
+
+    draw() {
+      ctx.save();
+      ctx.translate(this.x, this.y);
+      ctx.rotate(this.angle);
+      ctx.fillStyle = `rgba(${this.rgb}, ${this.alpha})`;
+      ctx.beginPath();
+      ctx.moveTo(0, -this.h);
+      ctx.bezierCurveTo(this.w, -this.h * 0.5, this.w, this.h * 0.8, 0, this.h);
+      ctx.bezierCurveTo(-this.w, this.h * 0.8, -this.w, -this.h * 0.5, 0, -this.h);
+      ctx.fill();
+      ctx.restore();
+    }
+  }
+
+  class BurstPetal {
+    constructor(cx, cy) {
+      const theta = Math.random() * Math.PI * 2;
+      const speed = Math.random() * 4.5 + 1.8;
+      this.x = cx;
+      this.y = cy;
+      this.vx = Math.cos(theta) * speed;
+      this.vy = Math.sin(theta) * speed - 1.6;
+      this.gravity = 0.055;
+      this.w = Math.random() * 6 + 5;
+      this.h = this.w * 0.65;
+      this.angle = Math.random() * Math.PI * 2;
+      this.spin = (Math.random() - 0.5) * 0.08;
+      this.alpha = 0.9;
+      this.rgb = PETAL_PALETTES[Math.floor(Math.random() * PETAL_PALETTES.length)];
+    }
+
+    update() {
+      this.vy += this.gravity;
+      this.vx *= 0.99;
+      this.x += this.vx;
+      this.y += this.vy;
+      this.angle += this.spin;
+      this.alpha -= 0.011;
+    }
+
+    draw() {
+      if (this.alpha <= 0) return;
+      ctx.save();
+      ctx.translate(this.x, this.y);
+      ctx.rotate(this.angle);
+      ctx.fillStyle = `rgba(${this.rgb}, ${this.alpha})`;
+      ctx.beginPath();
+      ctx.moveTo(0, -this.h);
+      ctx.bezierCurveTo(this.w, -this.h * 0.5, this.w, this.h * 0.8, 0, this.h);
+      ctx.bezierCurveTo(-this.w, this.h * 0.8, -this.w, -this.h * 0.5, 0, -this.h);
+      ctx.fill();
+      ctx.restore();
+    }
+  }
+
+  const moteCount = Math.min(42, Math.floor((canvas.width * canvas.height) / 28000));
+  for (let i = 0; i < moteCount; i++) {
     motes.push(new GoldMote());
   }
+
+  const petalCount = Math.min(18, Math.max(8, Math.floor(canvas.width / 85)));
+  for (let i = 0; i < petalCount; i++) {
+    petals.push(new FlowerPetal(true));
+  }
+
+  window.addEventListener('wedding:envelope-open', () => {
+    const cx = canvas.width / 2;
+    const cy = canvas.height * 0.45;
+    for (let i = 0; i < 28; i++) {
+      bursts.push(new BurstPetal(cx, cy));
+    }
+  });
 
   function loop() {
     ctx.clearRect(0, 0, canvas.width, canvas.height);
     for (const mote of motes) {
       mote.update();
       mote.draw();
+    }
+    for (const petal of petals) {
+      petal.update();
+      petal.draw();
+    }
+    for (let i = bursts.length - 1; i >= 0; i--) {
+      bursts[i].update();
+      bursts[i].draw();
+      if (bursts[i].alpha <= 0) {
+        bursts.splice(i, 1);
+      }
     }
     requestAnimationFrame(loop);
   }
@@ -267,6 +388,32 @@ function initScrollReveal() {
   );
 
   reveals.forEach((el) => observer.observe(el));
+}
+
+/* ===== 6.5. Scroll Progress Bar & Floating Back-to-Top ===== */
+function initScrollWidgets() {
+  const progressBar = document.getElementById('scroll-progress');
+  const backToTop = document.getElementById('back-to-top');
+
+  function updateWidgets() {
+    const scrollTop = window.scrollY;
+    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    if (progressBar && docHeight > 0) {
+      const pct = Math.min(100, Math.max(0, (scrollTop / docHeight) * 100));
+      progressBar.style.width = `${pct.toFixed(2)}%`;
+    }
+    if (backToTop) {
+      backToTop.classList.toggle('visible', scrollTop > 460);
+    }
+  }
+
+  window.addEventListener('scroll', updateWidgets, { passive: true });
+  window.addEventListener('resize', updateWidgets, { passive: true });
+  updateWidgets();
+
+  backToTop?.addEventListener('click', () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
 }
 
 /* ===== 7. Copy Bank BRI Account Number ===== */
@@ -501,7 +648,84 @@ function initRsvpAndWishes() {
   renderWishes();
 }
 
-/* ===== 10. Toast Helper ===== */
+/* ===== 10. Galeri Prewedding Lightbox ===== */
+function initGalleryLightbox() {
+  const lightbox = document.getElementById('gallery-lightbox');
+  const imgEl = document.getElementById('lightbox-img');
+  const tagEl = document.getElementById('lightbox-tag');
+  const titleEl = document.getElementById('lightbox-title');
+  const counterEl = document.getElementById('lightbox-counter');
+  const closeBtn = document.getElementById('lightbox-close');
+  const prevBtn = document.getElementById('lightbox-prev');
+  const nextBtn = document.getElementById('lightbox-next');
+  const cards = Array.from(document.querySelectorAll('.gallery-card[data-lightbox-index]'));
+
+  if (!lightbox || !imgEl || cards.length === 0) return;
+
+  const items = cards
+    .sort((a, b) => Number(a.dataset.lightboxIndex) - Number(b.dataset.lightboxIndex))
+    .map((card) => {
+      const img = card.querySelector('img');
+      return {
+        card,
+        src: img?.getAttribute('src') || '',
+        alt: img?.getAttribute('alt') || '',
+        tag: card.querySelector('.gallery-tag')?.textContent?.trim() || '',
+        title: card.querySelector('.gallery-title')?.textContent?.trim() || '',
+      };
+    });
+
+  let activeIndex = 0;
+  let lastTrigger = null;
+
+  function render(index) {
+    activeIndex = (index + items.length) % items.length;
+    const item = items[activeIndex];
+    imgEl.src = item.src;
+    imgEl.alt = item.alt;
+    if (tagEl) tagEl.textContent = item.tag;
+    if (titleEl) titleEl.textContent = item.title;
+    if (counterEl) counterEl.textContent = `${activeIndex + 1} / ${items.length}`;
+  }
+
+  function open(index, trigger) {
+    lastTrigger = trigger || null;
+    render(index);
+    lightbox.hidden = false;
+    document.body.classList.add('lightbox-open');
+    closeBtn?.focus();
+  }
+
+  function close() {
+    lightbox.hidden = true;
+    document.body.classList.remove('lightbox-open');
+    if (lastTrigger && typeof lastTrigger.focus === 'function') {
+      lastTrigger.focus();
+    }
+  }
+
+  cards.forEach((card) => {
+    const idx = Number(card.dataset.lightboxIndex || 0);
+    card.addEventListener('click', () => open(idx, card.querySelector('.gallery-zoom-btn') || card));
+  });
+
+  closeBtn?.addEventListener('click', close);
+  prevBtn?.addEventListener('click', () => render(activeIndex - 1));
+  nextBtn?.addEventListener('click', () => render(activeIndex + 1));
+
+  lightbox.addEventListener('click', (e) => {
+    if (e.target === lightbox) close();
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (lightbox.hidden) return;
+    if (e.key === 'Escape') close();
+    if (e.key === 'ArrowLeft') render(activeIndex - 1);
+    if (e.key === 'ArrowRight') render(activeIndex + 1);
+  });
+}
+
+/* ===== 11. Toast Helper ===== */
 let toastTimer;
 function showToast(message) {
   const toast = document.getElementById('toast');
