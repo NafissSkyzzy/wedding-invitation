@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="id" class="envelope-locked">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -24,16 +24,6 @@
   <!-- Reusable Botanical & Wedding Floral SVG Sprite Bank -->
   <svg class="svg-sprite-bank" aria-hidden="true" width="0" height="0">
     <defs>
-      <!-- DEPTH: lighting filter (bevel + specular highlight + soft cast shadow) -->
-      <filter id="petal-light" x="-8%" y="-8%" width="116%" height="118%" color-interpolation-filters="sRGB">
-        <feGaussianBlur in="SourceAlpha" stdDeviation="2.4" result="bump"/>
-        <feSpecularLighting in="bump" surfaceScale="5" specularConstant="0.8" specularExponent="24" lighting-color="#FFF6D6" result="spec">
-          <feDistantLight azimuth="225" elevation="48"/>
-        </feSpecularLighting>
-        <feComposite in="spec" in2="SourceAlpha" operator="in" result="specIn"/>
-        <feComposite in="SourceGraphic" in2="specIn" operator="arithmetic" k1="0" k2="1" k3="0.9" k4="0" result="lit"/>
-        <feDropShadow in="lit" dx="1.5" dy="3.5" stdDeviation="3" flood-color="#0C2217" flood-opacity="0.38"/>
-      </filter>
       <!-- DEPTH: volumetric gradients (JS swaps flat fills for these) -->
       <radialGradient id="grad-petal" cx="0.38" cy="0.32" r="0.85">
         <stop offset="0" stop-color="#FFFFFF"/>
@@ -235,15 +225,6 @@
 
   <!-- Ambient Golden Shimmer & Botanical Petals Canvas -->
   <canvas id="ambient-canvas" aria-hidden="true"></canvas>
-
-  <!-- Subtle Cotton Paper Grain -->
-  <svg class="paper-grain" aria-hidden="true">
-    <filter id="cotton-noise">
-      <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="3" stitchTiles="stitch"/>
-      <feColorMatrix type="saturate" values="0"/>
-    </filter>
-    <rect width="100%" height="100%" filter="url(#cotton-noise)"/>
-  </svg>
 
   <!-- =====================================================================
        CREATIVE INTERACTIVE COVER: SEALED EMERALD & GOLD WEDDING ENVELOPE
@@ -613,7 +594,7 @@
           <!-- Left Portrait: Garden Prewedding -->
           <figure class="gallery-card gallery-card-arch reveal" data-lightbox-index="0">
             <div class="gallery-frame arch-frame">
-              <img src="images/image1.jpg" alt="Potret prewedding Muhammad Rizki Vauzi dan Euis Rasmanah di taman asri" loading="lazy" class="gallery-img pos-garden">
+              <img src="images/image1.jpg" alt="Potret prewedding Muhammad Rizki Vauzi dan Euis Rasmanah di taman asri" loading="lazy" decoding="async" class="gallery-img pos-garden">
               <div class="gallery-scrim" aria-hidden="true"></div>
               <button type="button" class="gallery-zoom-btn" aria-label="Perbesar foto Harmoni Alam &amp; Cinta">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
@@ -634,7 +615,7 @@
           <div class="gallery-center-stack reveal reveal-delay-1">
             <figure class="gallery-card gallery-card-wide" data-lightbox-index="1">
               <div class="gallery-frame wide-frame">
-                <img src="images/image3.jpg" alt="Momen bahagia Muhammad Rizki Vauzi dan Euis Rasmanah memperlihatkan cincin pernikahan" loading="lazy" class="gallery-img pos-rings">
+                <img src="images/image3.jpg" alt="Momen bahagia Muhammad Rizki Vauzi dan Euis Rasmanah memperlihatkan cincin pernikahan" loading="lazy" decoding="async" class="gallery-img pos-rings">
                 <div class="gallery-scrim strong-bottom" aria-hidden="true"></div>
                 <button type="button" class="gallery-zoom-btn" aria-label="Perbesar foto Ikatan Cincin &amp; Janji Setia">
                   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
@@ -665,7 +646,7 @@
           <!-- Right Portrait: Architectural Doorway -->
           <figure class="gallery-card gallery-card-arch reveal reveal-delay-2" data-lightbox-index="2">
             <div class="gallery-frame arch-frame">
-              <img src="images/image4.jpg" alt="Potret editorial Muhammad Rizki Vauzi dan Euis Rasmanah di ambang pintu klasik" loading="lazy" class="gallery-img pos-doorway">
+              <img src="images/image4.jpg" alt="Potret editorial Muhammad Rizki Vauzi dan Euis Rasmanah di ambang pintu klasik" loading="lazy" decoding="async" class="gallery-img pos-doorway">
               <div class="gallery-scrim" aria-hidden="true"></div>
               <button type="button" class="gallery-zoom-btn" aria-label="Perbesar foto Melangkah Bersama">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
@@ -829,12 +810,15 @@
                   </svg>
                   Tempat Resepsi
                 </dt>
-                <dd>Gedung Anton Soedjarwo</dd>
+                <dd>
+                  Gedung Anton Soedjarwo
+                  <span class="spec-address">Jl. Raya Tonjong, Cimanggis, Kecamatan Bojonggede, Kabupaten Bogor, Jawa Barat 16920</span>
+                </dd>
               </div>
             </dl>
 
             <div class="event-cta-row">
-              <a href="https://www.google.com/maps/search/?api=1&query=Gedung+Anton+Soedjarwo" target="_blank" rel="noopener noreferrer" class="btn-gold">
+              <a href="https://maps.app.goo.gl/HPELPVdzjVwBRSvJ6" target="_blank" rel="noopener noreferrer" class="btn-gold">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
                   <polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"/>
                   <line x1="9" y1="3" x2="9" y2="18"/>
@@ -842,16 +826,6 @@
                 </svg>
                 <span>Buka Google Maps</span>
               </a>
-              <button type="button" class="btn-ghost-light" id="save-calendar-btn">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-                  <rect x="3" y="4" width="18" height="18" rx="2"/>
-                  <line x1="16" y1="2" x2="16" y2="6"/>
-                  <line x1="8" y1="2" x2="8" y2="6"/>
-                  <line x1="12" y1="12" x2="12" y2="18"/>
-                  <line x1="9" y1="15" x2="15" y2="15"/>
-                </svg>
-                <span>Simpan ke Kalender</span>
-              </button>
             </div>
           </article>
         </div>
@@ -1080,7 +1054,11 @@
           <svg class="footer-wreath-svg" viewBox="0 0 160 160" aria-hidden="true"><use href="#floral-arch-wreath"/></svg>
           <div class="footer-monogram" aria-hidden="true">R &amp; E</div>
         </div>
-        <h2 class="footer-couple">Muhammad Rizki Vauzi &amp; Euis Rasmanah</h2>
+        <h2 class="footer-couple">
+          <span class="footer-couple-name">Muhammad Rizki Vauzi</span>
+          <span class="footer-couple-and">&amp;</span>
+          <span class="footer-couple-name">Euis Rasmanah</span>
+        </h2>
         <p class="footer-prayer">
           Merupakan suatu kehormatan dan kebahagiaan bagi kami beserta keluarga besar apabila Bapak/Ibu/Saudara/i berkenan hadir untuk memberikan doa restu kepada kedua mempelai.
         </p>

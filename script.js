@@ -19,7 +19,6 @@ document.addEventListener('DOMContentLoaded', () => {
   initScrollWidgets();
   initGalleryLightbox();
   initCopyAccount();
-  initCalendarDownload();
   initRsvpAndWishes();
 });
 
@@ -68,10 +67,11 @@ function initEnvelopeExperience() {
     // After flap opens & letter slides up, reveal the full invitation
     setTimeout(() => {
       stage.classList.add('opened');
+      document.documentElement.classList.remove('envelope-locked');
       document.body.classList.remove('envelope-locked');
       shell.classList.add('visible');
       window.scrollTo({ top: 0, behavior: 'instant' });
-    }, 1050);
+    }, 780);
   }
 
   openBtn.addEventListener('click', (e) => {
@@ -97,6 +97,7 @@ function initEnvelopeExperience() {
       box.classList.remove('opening');
       shell.classList.remove('visible');
       stage.classList.remove('opened');
+      document.documentElement.classList.add('envelope-locked');
       document.body.classList.add('envelope-locked');
     });
   }
@@ -169,30 +170,56 @@ function initAmbientGoldParticles() {
     '221, 240, 227', // Soft sage leaf
   ];
 
+  // Pre-render setiap warna kelopak ke kanvas kecil sekali saja (hindari alokasi gradient tiap frame)
+  const petalSprites = PETAL_PALETTES.map((rgb) => {
+    const off = document.createElement('canvas');
+    off.width = 28;
+    off.height = 28;
+    const octx = off.getContext('2d');
+    if (octx) {
+      const cx = 14;
+      const cy = 14;
+      const w = 10;
+      const h = 11;
+      octx.translate(cx, cy);
+      octx.beginPath();
+      octx.moveTo(0, -h);
+      octx.bezierCurveTo(w, -h * 0.5, w, h * 0.8, 0, h);
+      octx.bezierCurveTo(-w, h * 0.8, -w, -h * 0.5, 0, -h);
+      const g = octx.createRadialGradient(-w * 0.2, -h * 0.3, 0, 0, 0, h * 1.1);
+      g.addColorStop(0, 'rgba(255, 252, 240, 1)');
+      g.addColorStop(1, `rgba(${rgb}, 1)`);
+      octx.fillStyle = g;
+      octx.fill();
+      octx.lineWidth = 0.8;
+      octx.strokeStyle = 'rgba(188, 145, 61, 0.5)';
+      octx.stroke();
+    }
+    return off;
+  });
+
   class FlowerPetal {
     constructor(initial = true) {
       this.reset(initial);
     }
 
     reset(initial = false) {
-      // z: 0 = far (small, slow, faint)  ->  1 = near (big, fast, vivid)
       this.z = Math.random();
-      const depthScale = 0.55 + this.z * 1.1;
+      const depthScale = 0.55 + this.z * 0.95;
       this.x = Math.random() * canvas.width;
       this.y = initial ? Math.random() * canvas.height : -24;
-      this.w = (Math.random() * 5.5 + 4.5) * depthScale;
-      this.h = this.w * (Math.random() * 0.35 + 0.55);
-      this.vy = (Math.random() * 0.55 + 0.32) * (0.6 + this.z * 0.9);
-      this.vx = (Math.random() - 0.35) * 0.35;
-      this.swayAmp = Math.random() * 0.45 + 0.2;
+      this.w = (Math.random() * 5 + 4.5) * depthScale;
+      this.h = this.w * (Math.random() * 0.3 + 0.8);
+      this.vy = (Math.random() * 0.52 + 0.3) * (0.6 + this.z * 0.85);
+      this.vx = (Math.random() - 0.35) * 0.32;
+      this.swayAmp = Math.random() * 0.42 + 0.18;
       this.swayPhase = Math.random() * Math.PI * 2;
       this.angle = Math.random() * Math.PI * 2;
       this.spin = (Math.random() - 0.5) * 0.025;
-      // 3D tumble: petal flips around its own axis
       this.flip = Math.random() * Math.PI * 2;
-      this.flipSpeed = 0.018 + Math.random() * 0.04;
-      this.alpha = (Math.random() * 0.3 + 0.22) * (0.55 + this.z * 0.6);
-      this.rgb = PETAL_PALETTES[Math.floor(Math.random() * PETAL_PALETTES.length)];
+      this.flipSpeed = 0.018 + Math.random() * 0.036;
+      this.alpha = (Math.random() * 0.28 + 0.22) * (0.55 + this.z * 0.55);
+      this.sprite = petalSprites[Math.floor(Math.random() * petalSprites.length)];
     }
 
     update() {
@@ -207,27 +234,14 @@ function initAmbientGoldParticles() {
     }
 
     draw() {
-      const f = Math.cos(this.flip);            // -1..1, width squash = fake 3D rotation
-      const face = Math.abs(f);
-      const a = Math.min(1, this.alpha * (0.55 + 0.45 * face)); // edge-on petals fade
+      const face = Math.abs(Math.cos(this.flip));
+      const a = Math.min(1, this.alpha * (0.55 + 0.45 * face));
       ctx.save();
+      ctx.globalAlpha = a;
       ctx.translate(this.x, this.y);
       ctx.rotate(this.angle);
-      ctx.scale(Math.max(0.12, face), 1);
-      ctx.beginPath();
-      ctx.moveTo(0, -this.h);
-      ctx.bezierCurveTo(this.w, -this.h * 0.5, this.w, this.h * 0.8, 0, this.h);
-      ctx.bezierCurveTo(-this.w, this.h * 0.8, -this.w, -this.h * 0.5, 0, -this.h);
-      // soft volume: bright centre, warm shaded rim; back side (f<0) is slightly darker
-      const g = ctx.createRadialGradient(-this.w * 0.2, -this.h * 0.3, 0, 0, 0, this.h * 1.1);
-      const shade = f < 0 ? 0.82 : 1;
-      g.addColorStop(0, `rgba(255, 252, 240, ${a})`);
-      g.addColorStop(1, `rgba(${this.rgb.split(',').map((n) => Math.round(Number(n) * shade)).join(',')}, ${a})`);
-      ctx.fillStyle = g;
-      ctx.fill();
-      ctx.lineWidth = 0.6;
-      ctx.strokeStyle = `rgba(188, 145, 61, ${a * 0.5})`;
-      ctx.stroke();
+      ctx.scale(Math.max(0.14, face), 1);
+      ctx.drawImage(this.sprite, -this.w, -this.h, this.w * 2, this.h * 2);
       ctx.restore();
     }
   }
@@ -235,18 +249,18 @@ function initAmbientGoldParticles() {
   class BurstPetal {
     constructor(cx, cy) {
       const theta = Math.random() * Math.PI * 2;
-      const speed = Math.random() * 4.5 + 1.8;
+      const speed = Math.random() * 4.2 + 1.8;
       this.x = cx;
       this.y = cy;
       this.vx = Math.cos(theta) * speed;
-      this.vy = Math.sin(theta) * speed - 1.6;
+      this.vy = Math.sin(theta) * speed - 1.5;
       this.gravity = 0.055;
-      this.w = Math.random() * 6 + 5;
-      this.h = this.w * 0.65;
+      this.w = Math.random() * 5.5 + 5;
+      this.h = this.w * 0.85;
       this.angle = Math.random() * Math.PI * 2;
       this.spin = (Math.random() - 0.5) * 0.08;
       this.alpha = 0.9;
-      this.rgb = PETAL_PALETTES[Math.floor(Math.random() * PETAL_PALETTES.length)];
+      this.sprite = petalSprites[Math.floor(Math.random() * petalSprites.length)];
     }
 
     update() {
@@ -255,30 +269,26 @@ function initAmbientGoldParticles() {
       this.x += this.vx;
       this.y += this.vy;
       this.angle += this.spin;
-      this.alpha -= 0.011;
+      this.alpha -= 0.014;
     }
 
     draw() {
       if (this.alpha <= 0) return;
       ctx.save();
+      ctx.globalAlpha = this.alpha;
       ctx.translate(this.x, this.y);
       ctx.rotate(this.angle);
-      ctx.fillStyle = `rgba(${this.rgb}, ${this.alpha})`;
-      ctx.beginPath();
-      ctx.moveTo(0, -this.h);
-      ctx.bezierCurveTo(this.w, -this.h * 0.5, this.w, this.h * 0.8, 0, this.h);
-      ctx.bezierCurveTo(-this.w, this.h * 0.8, -this.w, -this.h * 0.5, 0, -this.h);
-      ctx.fill();
+      ctx.drawImage(this.sprite, -this.w, -this.h, this.w * 2, this.h * 2);
       ctx.restore();
     }
   }
 
-  const moteCount = Math.min(42, Math.floor((canvas.width * canvas.height) / 28000));
+  const moteCount = Math.min(26, Math.floor((canvas.width * canvas.height) / 42000));
   for (let i = 0; i < moteCount; i++) {
     motes.push(new GoldMote());
   }
 
-  const petalCount = Math.min(18, Math.max(8, Math.floor(canvas.width / 85)));
+  const petalCount = Math.min(12, Math.max(6, Math.floor(canvas.width / 120)));
   for (let i = 0; i < petalCount; i++) {
     petals.push(new FlowerPetal(true));
   }
@@ -286,12 +296,18 @@ function initAmbientGoldParticles() {
   window.addEventListener('wedding:envelope-open', () => {
     const cx = canvas.width / 2;
     const cy = canvas.height * 0.45;
-    for (let i = 0; i < 28; i++) {
+    for (let i = 0; i < 16; i++) {
       bursts.push(new BurstPetal(cx, cy));
     }
   });
 
+  let rafId = null;
+
   function loop() {
+    if (document.hidden) {
+      rafId = null;
+      return;
+    }
     ctx.clearRect(0, 0, canvas.width, canvas.height);
     for (const mote of motes) {
       mote.update();
@@ -308,10 +324,16 @@ function initAmbientGoldParticles() {
         bursts.splice(i, 1);
       }
     }
-    requestAnimationFrame(loop);
+    rafId = requestAnimationFrame(loop);
   }
 
-  loop();
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden && rafId === null) {
+      rafId = requestAnimationFrame(loop);
+    }
+  });
+
+  rafId = requestAnimationFrame(loop);
 }
 
 /* ===== 4. Countdown to Resepsi (Sabtu, 16 Januari 2027 · 12:00 WIB) ===== */
@@ -491,43 +513,7 @@ async function writeClipboard(text) {
   }
 }
 
-/* ===== 8. Save Resepsi to Calendar (.ics) ===== */
-function initCalendarDownload() {
-  const btn = document.getElementById('save-calendar-btn');
-  if (!btn) return;
-
-  btn.addEventListener('click', () => {
-    const icsLines = [
-      'BEGIN:VCALENDAR',
-      'VERSION:2.0',
-      'PRODID:-//Undangan Pernikahan//Rizki & Euis//ID',
-      'CALSCALE:GREGORIAN',
-      'BEGIN:VEVENT',
-      'UID:resepsi-rizki-euis-20270116@invitation',
-      'DTSTAMP:20261216T000000Z',
-      'DTSTART:20270116T050000Z',
-      'DTEND:20270116T140000Z',
-      'SUMMARY:Resepsi Pernikahan Muhammad Rizki Vauzi & Euis Rasmanah',
-      'LOCATION:Gedung Anton Soedjarwo',
-      'DESCRIPTION:Resepsi Pernikahan Muhammad Rizki Vauzi & Euis Rasmanah (Sabtu, 16 Januari 2027 / 8 Syakban 1448 H, pukul 12:00 - 21:00 WIB) di Gedung Anton Soedjarwo.',
-      'END:VEVENT',
-      'END:VCALENDAR',
-    ];
-
-    const blob = new Blob([icsLines.join('\r\n')], { type: 'text/calendar;charset=utf-8' });
-    const url = URL.createObjectURL(blob);
-    const link = document.createElement('a');
-    link.href = url;
-    link.download = 'Resepsi-Rizki-Euis-16Jan2027.ics';
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
-    URL.revokeObjectURL(url);
-    showToast('Agenda Resepsi diunduh (.ics)');
-  });
-}
-
-/* ===== 9. Unified RSVP, Quick Prayer Chips & Wishes ===== */
+/* ===== 8. Unified RSVP, Quick Prayer Chips & Wishes ===== */
 function initRsvpAndWishes() {
   const form = document.getElementById('rsvp-form');
   const feedback = document.getElementById('rsvp-feedback');
@@ -586,6 +572,20 @@ function initRsvpAndWishes() {
     return item.time || '';
   }
 
+  async function parseSheetsJson(res) {
+    const text = await res.text();
+    let data;
+    try {
+      data = JSON.parse(text);
+    } catch {
+      throw new Error(`Respon bukan JSON (HTTP ${res.status}). Pastikan Web App Apps Script memiliki akses "Anyone / Siapa saja".`);
+    }
+    if (!res.ok) {
+      throw new Error(data?.error || `HTTP ${res.status}`);
+    }
+    return data;
+  }
+
   async function loadEntries() {
     if (!SHEETS_ENDPOINT) {
       entries = readLocal();
@@ -594,9 +594,10 @@ function initRsvpAndWishes() {
     }
     try {
       const res = await fetch(SHEETS_ENDPOINT, { cache: 'no-store' });
-      const data = await res.json();
-      entries = Array.isArray(data.entries) ? data.entries : [];
-    } catch {
+      const data = await parseSheetsJson(res);
+      entries = Array.isArray(data) ? data : (Array.isArray(data?.entries) ? data.entries : []);
+    } catch (err) {
+      console.warn('[RSVP Sheets] Gagal memuat ucapan dari Google Sheet:', err);
       entries = readLocal();
     }
     renderWishes();
@@ -615,8 +616,11 @@ function initRsvpAndWishes() {
       headers: { 'Content-Type': 'text/plain;charset=utf-8' },
       body: JSON.stringify(entry),
     });
-    const data = await res.json();
-    return Boolean(data && data.ok);
+    const data = await parseSheetsJson(res);
+    if (!data?.ok) {
+      throw new Error(data?.error || 'rejected');
+    }
+    return true;
   }
 
   function renderWishes() {
@@ -704,15 +708,15 @@ function initRsvpAndWishes() {
     const entry = { name, attendance, guests, message, ts: new Date().toISOString(), website: honeypot?.value || '' };
 
     try {
-      const ok = await sendEntry(entry);
-      if (!ok) throw new Error('rejected');
+      await sendEntry(entry);
       entries.push(entry);
       renderWishes();
       form.hidden = true;
       if (feedback) feedback.hidden = false;
       showToast('Konfirmasi & doa restu Anda telah terkirim');
-    } catch {
-      showToast('Gagal mengirim. Periksa koneksi lalu coba lagi.');
+    } catch (err) {
+      console.error('[RSVP Sheets] Gagal mengirim ucapan:', err);
+      showToast('Gagal mengirim. Periksa koneksi atau akses Web App Google Sheet.');
     } finally {
       sending = false;
       if (submitBtn) submitBtn.disabled = false;
