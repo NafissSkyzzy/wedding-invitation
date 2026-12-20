@@ -735,21 +735,11 @@ a {
   margin-top: 4px;
 }
 
-/* Front Pocket: Handmade Blind-Debossed Emerald Cotton Paper + 4-Layer Folds */
+/* Front Pocket: Pre-cut 2x Anti-Aliased Transparent V-Cut WebP (permanent V, zero clip-path flicker) */
 .envelope-pocket {
   position: absolute;
   inset: 0;
   z-index: 3;
-  border-radius: 6px;
-  overflow: hidden;
-  background-color: #2E6E50;
-  background-image:
-    radial-gradient(ellipse at 50% 20%, rgba(255, 250, 232, 0.1) 0%, transparent 62%),
-    linear-gradient(180deg, rgba(20, 56, 39, 0.08) 0%, rgba(16, 48, 33, 0.22) 100%),
-    url('images/envelope-paper.webp');
-  background-size: cover;
-  background-position: center;
-  clip-path: url(#envelope-pocket-clip);
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
@@ -757,43 +747,16 @@ a {
   padding: clamp(134px, 21dvh, 174px) clamp(12px, 3vw, 24px) clamp(12px, 2.2dvh, 18px);
 }
 
-.pocket-fold-left,
-.pocket-fold-right,
-.pocket-fold-bottom {
+.envelope-pocket-img {
   position: absolute;
   inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
   pointer-events: none;
-  z-index: 1;
-}
-
-/* Authentic Paper-Fold Lighting: Left wing catches light, right wing in soft shade */
-.pocket-fold-left {
-  background: linear-gradient(132deg, rgba(255, 252, 238, 0.14) 0%, rgba(255, 252, 238, 0.02) 48%, rgba(12, 38, 25, 0.18) 100%);
-  clip-path: polygon(0 0, 50% 56%, 0 100%);
-}
-
-.pocket-fold-right {
-  background: linear-gradient(228deg, rgba(14, 42, 28, 0.16) 0%, rgba(14, 42, 28, 0.04) 48%, rgba(10, 32, 21, 0.26) 100%);
-  clip-path: polygon(100% 0, 50% 56%, 100% 100%);
-}
-
-/* Subtle bottom trapezoidal overlap seam behind the address plate */
-.pocket-fold-bottom {
-  background:
-    linear-gradient(180deg, rgba(255, 251, 235, 0.1) 0%, rgba(24, 64, 45, 0.06) 22%, rgba(16, 46, 32, 0.24) 100%);
-  clip-path: polygon(0 100%, 46% 52%, 54% 52%, 100% 100%);
-  border-top: 1px solid rgba(255, 250, 230, 0.08);
-}
-
-/* Ultra-subtle pressed blind paper border */
-.pocket-edge-frame {
-  position: absolute;
-  inset: 7px;
-  border: 1px solid rgba(251, 241, 208, 0.18);
-  border-top: none;
-  border-radius: 3px;
-  pointer-events: none;
-  z-index: 2;
+  user-select: none;
+  -webkit-user-drag: none;
+  z-index: 0;
 }
 
 /* Handmade Deckled Botanical Cartouche Nameplate */
@@ -832,13 +795,13 @@ a {
   display: flex;
   flex-direction: column;
   gap: 1px;
-  max-width: 66%;
+  max-width: 58%;
 }
 
 .eg-kicker {
-  font-size: clamp(0.46rem, 1.15vw, 0.56rem);
+  font-size: clamp(0.44rem, 1.05vw, 0.5rem);
   font-weight: 600;
-  letter-spacing: 0.16em;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--gold-deep);
   line-height: 1.25;
@@ -944,45 +907,20 @@ a {
   -webkit-backface-visibility: hidden;
 }
 
-.flap-front {
-  clip-path: url(#euro-flap-clip);
-  background-color: #367B5A;
-  background-image: url('images/envelope-paper.webp');
-  background-size: cover;
-  background-position: center top;
-}
-
-.flap-light-glaze {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(170deg, rgba(255, 252, 236, 0.16) 0%, rgba(255, 252, 236, 0.04) 44%, rgba(16, 48, 33, 0.22) 100%);
-}
-
-.flap-foil-edge {
+.flap-raster-img {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
+  object-fit: fill;
+  display: block;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-drag: none;
 }
 
 .flap-back {
-  clip-path: url(#euro-flap-back-clip);
   transform: rotateX(180deg);
-  background-color: var(--ivory);
-}
-
-.flap-liner-sheet {
-  position: absolute;
-  inset: 0;
-  background-image: url('images/envelope-liner.webp');
-  background-size: cover;
-  background-position: center;
-}
-
-.flap-inner-shade {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(180deg, rgba(24, 58, 42, 0.14) 0%, transparent 45%);
 }
 
 /* Real Eucalyptus & White Jasmine Sprig Tucked Behind Wax Seal */
@@ -1142,10 +1080,7 @@ a {
 .envelope-box.opening .letter-insert {
   opacity: 1;
   transform: translateY(-168px) scale(1.03);
-  box-shadow:
-    0 24px 48px -12px rgba(10, 34, 22, 0.38),
-    0 0 0 1px rgba(180, 138, 52, 0.42);
-  transition: transform 0.72s cubic-bezier(0.2, 0.9, 0.3, 1) 0.46s, opacity 0.26s ease 0.44s, box-shadow 0.5s ease 0.46s;
+  transition: transform 0.72s cubic-bezier(0.2, 0.9, 0.3, 1) 0.46s, opacity 0.26s ease 0.44s;
 }
 
 /* Invitation Shell */
