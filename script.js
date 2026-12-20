@@ -19,6 +19,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initScrollWidgets();
   initGalleryLightbox();
   initCopyAccount();
+  initCopyAddress();
   initRsvpAndWishes();
 });
 
@@ -488,6 +489,32 @@ function initCopyAccount() {
   });
 }
 
+/* ===== 7.5. Copy Venue Address ===== */
+function initCopyAddress() {
+  const btn = document.getElementById('copy-address-btn');
+  if (!btn) return;
+
+  const labelEl = btn.querySelector('span');
+  const defaultLabel = labelEl?.textContent || 'Salin Alamat';
+
+  btn.addEventListener('click', async () => {
+    const addr = btn.dataset.copy || 'Gedung Anton Soedjarwo, Jl. Raya Tonjong, Cimanggis, Kecamatan Bojonggede, Kabupaten Bogor, Jawa Barat 16920';
+    const copied = await writeClipboard(addr);
+
+    if (copied) {
+      btn.classList.add('copied');
+      if (labelEl) labelEl.textContent = 'Alamat Tersalin';
+      showToast('Alamat lokasi resepsi berhasil disalin');
+      setTimeout(() => {
+        btn.classList.remove('copied');
+        if (labelEl) labelEl.textContent = defaultLabel;
+      }, 2200);
+    } else {
+      showToast('Silakan salin manual alamat Gedung Anton Soedjarwo');
+    }
+  });
+}
+
 async function writeClipboard(text) {
   if (navigator.clipboard && window.isSecureContext) {
     try {
@@ -623,8 +650,41 @@ function initRsvpAndWishes() {
     return true;
   }
 
+  function getInitials(name) {
+    const parts = String(name || '')
+      .trim()
+      .split(/\s+/)
+      .filter((p) => /[A-Za-z0-9]/.test(p));
+    if (parts.length === 0) return 'T';
+    if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
+    return (parts[0][0] + parts[1][0]).toUpperCase();
+  }
+
+  function updateStats() {
+    const presentEl = document.getElementById('stat-present');
+    const absentEl = document.getElementById('stat-absent');
+    const guestsEl = document.getElementById('stat-guests');
+    let present = 0;
+    let absent = 0;
+    let guestTotal = 0;
+
+    entries.forEach((item) => {
+      if (item.attendance === 'Tidak Hadir') {
+        absent += 1;
+      } else {
+        present += 1;
+        guestTotal += Math.max(1, Number(item.guests) || 1);
+      }
+    });
+
+    if (presentEl) presentEl.textContent = String(present);
+    if (absentEl) absentEl.textContent = String(absent);
+    if (guestsEl) guestsEl.textContent = String(guestTotal);
+  }
+
   function renderWishes() {
     listEl.innerHTML = '';
+    updateStats();
 
     if (countEl) {
       countEl.textContent = `${entries.length} Ucapan`;
@@ -642,6 +702,14 @@ function initRsvpAndWishes() {
     [...entries].reverse().forEach((item) => {
       const card = document.createElement('article');
       card.className = 'wish-card';
+
+      const avatar = document.createElement('div');
+      avatar.className = 'wish-avatar';
+      avatar.setAttribute('aria-hidden', 'true');
+      avatar.textContent = getInitials(item.name);
+
+      const content = document.createElement('div');
+      content.className = 'wish-content';
 
       const meta = document.createElement('div');
       meta.className = 'wish-meta';
@@ -668,9 +736,12 @@ function initRsvpAndWishes() {
       time.className = 'wish-time';
       time.textContent = formatTime(item);
 
-      card.appendChild(meta);
-      card.appendChild(body);
-      card.appendChild(time);
+      content.appendChild(meta);
+      content.appendChild(body);
+      content.appendChild(time);
+
+      card.appendChild(avatar);
+      card.appendChild(content);
       fragment.appendChild(card);
     });
 

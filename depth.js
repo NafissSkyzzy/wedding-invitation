@@ -1,30 +1,15 @@
 /* ==========================================================================
-   DEPTH LAYER — ringan, gradien volumetrik SVG, dan tilt kartu 3D
+   DEPTH LAYER — interaksi tilt 3D ringan (tanpa filter SVG berat)
    ========================================================================== */
 (() => {
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 
-  /* ---------- 1. Upgrade warna datar SVG menjadi gradien halus (tanpa filter berat) ---------- */
-  function upgradeSprites() {
-    const PETAL = new Set(['#FFFFFF', '#FCFBF7']);
-    const LEAF = new Set(['#4A9670', '#367E5B', '#6FB58E']);
-
-    document.querySelectorAll('.svg-sprite-bank symbol').forEach((sym) => {
-      sym.querySelectorAll('[fill]').forEach((node) => {
-        const f = (node.getAttribute('fill') || '').toUpperCase();
-        if (PETAL.has(f)) node.setAttribute('fill', 'url(#grad-petal)');
-        else if (LEAF.has(f)) node.setAttribute('fill', 'url(#grad-leaf)');
-      });
-    });
-  }
-
-  /* ---------- 2. Tilt kartu 3D ringan saat hover (khusus kartu kompak desktop) ---------- */
   function initTilt() {
     if (!finePointer || reduceMotion) return;
 
     const SELECTOR = '.person-card, .gallery-card, .event-card, .bank-card';
-    const MAX = 6; // derajat halus
+    const MAX = 5.5;
 
     document.querySelectorAll(SELECTOR).forEach((el) => {
       el.classList.add('tilt');
@@ -59,8 +44,5 @@
     });
   }
 
-  document.addEventListener('DOMContentLoaded', () => {
-    upgradeSprites();
-    initTilt();
-  });
+  document.addEventListener('DOMContentLoaded', initTilt);
 })();

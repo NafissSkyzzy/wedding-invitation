@@ -1,5 +1,5 @@
 /* ==========================================================================
-   DEPTH LAYER — efek 3D & kilau yang ringan di GPU
+   DEPTH LAYER — efek 3D & kilau ringan di GPU
    Dimuat SETELAH style.css
    ========================================================================== */
 
@@ -8,18 +8,18 @@
   100% { transform: translateX(260%) skewX(-18deg); }
 }
 
-/* ---------- 1. Kartu 3D: tilt ringan hanya saat hover ---------- */
+/* ---------- 1. Kartu 3D: tilt halus saat hover (desktop) ---------- */
 .tilt { --rx: 0deg; --ry: 0deg; --lift: 0px; }
 
 .tilt.tilt-live {
   transform: perspective(1000px) rotateX(var(--rx)) rotateY(var(--ry)) translate3d(0, var(--lift), 0);
-  transition: transform 0.55s var(--ease-royal), opacity 0.75s var(--ease-royal), box-shadow 0.35s ease;
+  transition: transform 0.5s var(--ease-royal), opacity 0.7s var(--ease-royal), box-shadow 0.3s ease;
   transition-delay: 0s;
 }
 
 .tilt.tilt-live.tilt-active {
   --lift: -5px;
-  transition: transform 0.12s ease-out, opacity 0.75s var(--ease-royal), box-shadow 0.35s ease;
+  transition: transform 0.12s ease-out, opacity 0.7s var(--ease-royal), box-shadow 0.3s ease;
 }
 
 .tilt-glare {
@@ -29,34 +29,34 @@
   pointer-events: none;
   z-index: 6;
   opacity: 0;
-  transition: opacity 0.28s ease;
+  transition: opacity 0.25s ease;
   background: radial-gradient(circle at var(--gx, 50%) var(--gy, 50%),
-    rgba(255, 247, 214, 0.45) 0%, rgba(255, 247, 214, 0.12) 30%, transparent 58%);
+    rgba(255, 248, 220, 0.4) 0%, rgba(255, 248, 220, 0.1) 32%, transparent 60%);
 }
 
 .tilt-active > .tilt-glare { opacity: 1; }
 
-/* ---------- 2. Tinta emas & letterpress statis (tanpa repaint teks tiap frame) ---------- */
+/* ---------- 2. Aksen emas foil & letterpress halus ---------- */
 .couple-and,
 .amp-inline {
-  background: linear-gradient(120deg, #8B651E 0%, #F7E5AC 45%, #BC913D 75%, #8B651E 100%);
+  background: linear-gradient(125deg, #8B651E 0%, #F4DF9F 44%, #BC913D 72%, #8B651E 100%);
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
   color: transparent;
 }
 
-.couple-first, .couple-second, .person-name, .section-heading, .event-name {
-  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.65), 0 3px 8px rgba(24, 62, 43, 0.18);
+.couple-first, .couple-second, .person-name, .section-heading, .event-completed .event-name {
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.65), 0 3px 8px rgba(30, 74, 53, 0.12);
 }
 
 .light-on-green .section-heading,
 .event-featured .event-name,
 .invitees-title, .band-title, .footer-couple {
-  text-shadow: 0 2px 0 rgba(10, 35, 24, 0.3), 0 5px 14px rgba(0, 0, 0, 0.28);
+  text-shadow: 0 2px 0 rgba(18, 52, 36, 0.28), 0 6px 14px rgba(18, 52, 36, 0.24);
 }
 
-/* ---------- 3. Tombol timbul + kilap saat hover saja ---------- */
+/* ---------- 3. Tombol timbul + kilap saat hover ---------- */
 .btn-gold, .btn-emerald-gold, .wax-cta-pill, .copy-account-btn {
   position: relative;
   overflow: hidden;
@@ -65,16 +65,16 @@
 
 .btn-gold, .wax-cta-pill, .copy-account-btn {
   box-shadow:
-    inset 0 1.5px 0 rgba(255, 255, 255, 0.7),
-    inset 0 -3px 6px rgba(120, 80, 10, 0.38),
-    0 12px 24px -8px rgba(0, 0, 0, 0.45);
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.72),
+    inset 0 -3px 6px rgba(120, 80, 10, 0.3),
+    0 12px 24px -10px rgba(18, 52, 36, 0.42);
 }
 
 .btn-emerald-gold {
   box-shadow:
-    inset 0 1.5px 0 rgba(255, 255, 255, 0.28),
-    inset 0 -3px 6px rgba(0, 0, 0, 0.28),
-    0 12px 24px -10px rgba(12, 33, 23, 0.55);
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.26),
+    inset 0 -3px 6px rgba(18, 52, 36, 0.26),
+    0 12px 24px -10px rgba(20, 56, 39, 0.46);
 }
 
 .btn-gold::after, .btn-emerald-gold::after, .wax-cta-pill::after, .copy-account-btn::after {
@@ -83,7 +83,7 @@
   inset: 0 auto 0 0;
   width: 38%;
   z-index: -1;
-  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.48), transparent);
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.5), transparent);
   transform: translateX(-130%) skewX(-18deg);
   pointer-events: none;
 }
@@ -93,7 +93,7 @@
   .btn-emerald-gold:hover::after,
   .wax-cta-pill:hover::after,
   .copy-account-btn:hover::after {
-    animation: sheenOnce 0.85s var(--ease-royal) 1;
+    animation: sheenOnce 0.8s var(--ease-royal) 1;
   }
 }
 
@@ -104,14 +104,10 @@
 /* ---------- 4. Segel lilin timbul ---------- */
 .wax-seal-disc {
   box-shadow:
-    0 12px 24px rgba(0, 0, 0, 0.46),
-    0 3px 0 #6B4A12,
-    inset 0 3px 6px rgba(255, 255, 255, 0.7),
-    inset 0 -6px 10px rgba(85, 58, 12, 0.65);
-}
-
-.wax-monogram {
-  text-shadow: 0 1px 0 rgba(255, 240, 200, 0.7), 0 -1px 0 rgba(60, 40, 6, 0.55);
+    0 12px 24px rgba(18, 52, 36, 0.44),
+    0 3px 0 #704E14,
+    inset 0 2px 5px rgba(255, 255, 255, 0.72),
+    inset 0 -5px 9px rgba(85, 58, 12, 0.55);
 }
 
 /* Mobile: matikan tilt */
