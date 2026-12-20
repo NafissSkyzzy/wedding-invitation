@@ -15,31 +15,33 @@
   <link rel="apple-touch-icon" href="images/favicon.png">
   <link rel="preload" as="image" href="images/floral-corner.webp" type="image/webp">
   <link rel="preload" as="image" href="images/floral-swag.webp" type="image/webp">
+  <link rel="preload" as="image" href="images/envelope-paper.webp" type="image/webp">
+  <link rel="preload" as="image" href="images/envelope-liner.webp" type="image/webp">
+  <link rel="preload" as="image" href="images/envelope-plaque.webp" type="image/webp">
+  <link rel="preload" as="image" href="images/ivory-paper.webp" type="image/webp">
+  <link rel="preload" as="image" href="images/wax-seal.webp" type="image/webp">
+  <link rel="preload" as="image" href="images/wax-sprig.webp" type="image/webp">
   <link rel="preload" as="image" href="images/monogram.png" type="image/png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=20261220c">
-  <link rel="stylesheet" href="depth.css?v=20261220c">
+  <link rel="stylesheet" href="style.css?v=20261220i">
+  <link rel="stylesheet" href="depth.css?v=20261220i">
 </head>
 <body class="envelope-locked">
 
-  <!-- Minimal Geometric SVG Defs (rings emblem & envelope liner pattern only) -->
+  <!-- Minimal Geometric SVG ClipPath Defs (envelope curved flap & pocket) -->
   <svg class="svg-sprite-bank" aria-hidden="true" width="0" height="0">
     <defs>
-      <symbol id="wedding-rings-crest" viewBox="0 0 96 96">
-        <circle cx="38" cy="48" r="19" stroke="#F2DDA0" stroke-width="2.2" fill="none"/>
-        <circle cx="38" cy="48" r="15.5" stroke="#FFFDF7" stroke-width="0.65" stroke-opacity="0.6" fill="none"/>
-        <circle cx="58" cy="48" r="19" stroke="#FFFFFF" stroke-width="2.2" fill="none"/>
-        <path d="M58 20 L63 26.5 L58 31 L53 26.5Z" fill="#FAF0CE" stroke="#B48A34" stroke-width="0.8"/>
-        <path d="M48 8 L50.5 13.5 L56 16 L50.5 18.5 L48 24 L45.5 18.5 L40 16 L45.5 13.5Z" fill="#EBD39A"/>
-      </symbol>
-      <pattern id="liner-pattern" width="44" height="44" patternUnits="userSpaceOnUse">
-        <path d="M22 4 L26 14 L36 18 L26 22 L22 32 L18 22 L8 18 L18 14Z" fill="none" stroke="#CFA858" stroke-width="0.65" stroke-opacity="0.42"/>
-        <circle cx="22" cy="18" r="2.2" fill="#CFA858" fill-opacity="0.32"/>
-        <circle cx="0" cy="40" r="1.5" fill="#4F9A75" fill-opacity="0.3"/>
-        <circle cx="44" cy="40" r="1.5" fill="#4F9A75" fill-opacity="0.3"/>
-      </pattern>
+      <clipPath id="euro-flap-clip" clipPathUnits="objectBoundingBox">
+        <path d="M0,0 L1,0 L1,0.03 C0.94,0.14 0.72,0.56 0.56,0.88 C0.525,0.955 0.475,0.955 0.44,0.88 C0.28,0.56 0.06,0.14 0,0.03 Z"/>
+      </clipPath>
+      <clipPath id="euro-flap-back-clip" clipPathUnits="objectBoundingBox">
+        <path d="M0,1 L1,1 L1,0.97 C0.94,0.86 0.72,0.44 0.56,0.12 C0.525,0.045 0.475,0.045 0.44,0.12 C0.28,0.44 0.06,0.86 0,0.97 Z"/>
+      </clipPath>
+      <clipPath id="envelope-pocket-clip" clipPathUnits="objectBoundingBox">
+        <path d="M0,0.01 C0.18,0.08 0.36,0.18 0.47,0.235 C0.49,0.245 0.51,0.245 0.53,0.235 C0.64,0.18 0.82,0.08 1,0.01 L1,1 L0,1 Z"/>
+      </clipPath>
     </defs>
   </svg>
 
@@ -67,12 +69,11 @@
       <img src="images/floral-swag.webp" width="780" height="298" alt="" aria-hidden="true" class="floral-img envelope-crown-floral">
       <p class="envelope-top-caption">Walimatul &lsquo;Urs &middot; Undangan Pernikahan</p>
 
-      <!-- 3D Interactive Stationery Envelope -->
+      <!-- 3D Tactile Handmade Cotton-Paper Envelope -->
       <div class="envelope-box" id="envelope-box">
-        <div class="envelope-back">
-          <svg class="envelope-liner-svg" viewBox="0 0 520 460" preserveAspectRatio="none" aria-hidden="true">
-            <rect width="520" height="460" fill="url(#liner-pattern)"/>
-          </svg>
+        <div class="envelope-back" aria-hidden="true">
+          <div class="envelope-liner-sheet"></div>
+          <div class="envelope-inner-shadow"></div>
         </div>
 
         <!-- Rising Silk-Ivory Letter Card Inside -->
@@ -86,53 +87,62 @@
           </div>
         </div>
 
-        <!-- Envelope Front Pocket -->
+        <!-- Envelope Front Pocket (Real Blind-Debossed Emerald Cotton Paper + Layered Folds) -->
         <div class="envelope-pocket">
           <div class="pocket-fold-left" aria-hidden="true"></div>
           <div class="pocket-fold-right" aria-hidden="true"></div>
-          <svg class="pocket-v-seam" viewBox="0 0 100 24" preserveAspectRatio="none" aria-hidden="true">
-            <polyline points="0,0.4 50,22.8 100,0.4" fill="none" stroke="#EBD39A" stroke-width="0.9"/>
-            <polyline points="0,2.2 50,21.2 100,2.2" fill="none" stroke="#CFA858" stroke-width="0.35" stroke-opacity="0.65"/>
-          </svg>
-          <div class="pocket-gold-trim" aria-hidden="true"></div>
-          <div class="envelope-front-label">
+          <div class="pocket-fold-bottom" aria-hidden="true"></div>
+          <div class="pocket-edge-frame" aria-hidden="true"></div>
+
+          <!-- Handmade Deckled Botanical Cartouche Nameplate -->
+          <div class="envelope-address-card">
+            <img src="images/envelope-plaque.webp" width="880" height="480" alt="" aria-hidden="true" class="envelope-plaque-img">
             <div class="envelope-guest-box" id="envelope-guest-box">
               <span class="eg-kicker">Kepada Yang Terhormat</span>
               <strong class="eg-name" id="envelope-guest-name">Bapak / Ibu / Saudara/i</strong>
             </div>
+            <img src="images/floral-divider.webp" width="560" height="78" alt="" aria-hidden="true" class="address-divider-img">
             <h1 class="envelope-title">
               <span class="envelope-couple-name">Muhammad Rizki Vauzi</span>
               <span class="envelope-couple-and">&amp;</span>
               <span class="envelope-couple-name">Euis Rasmanah</span>
             </h1>
-            <p class="envelope-venue-line">Sabtu, 16 Januari 2027 &middot; Gedung Anton Soedjarwo</p>
+            <p class="envelope-venue-line">Sabtu, 16 Januari 2027<br>Gedung Anton Soedjarwo</p>
           </div>
         </div>
 
-        <!-- Top Triangular Flap -->
+        <!-- Layered Soft Cast Shadow Under Curved Euro-Flap -->
+        <svg class="envelope-flap-shadow" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M0,0 L100,0 L100,5 C94,16 72,58 56,91 C52.5,98.5 47.5,98.5 44,91 C28,58 6,16 0,5 Z" fill="#0F2D1E" fill-opacity="0.22"/>
+          <path d="M0,0 L100,0 L100,3 C94,14 72,56 56,88.5 C52.5,96 47.5,96 44,88.5 C28,56 6,14 0,3 Z" fill="#0F2D1E" fill-opacity="0.2"/>
+        </svg>
+
+        <!-- Curved Euro-Flap (Cotton Paper Exterior + Botanical Liner Underside) -->
         <div class="envelope-flap" id="envelope-flap" aria-hidden="true">
-          <svg class="flap-svg" viewBox="0 0 100 35" preserveAspectRatio="none">
-            <defs>
-              <linearGradient id="flapGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stop-color="#58A67F"/>
-                <stop offset="52%" stop-color="#3A8561"/>
-                <stop offset="100%" stop-color="#286346"/>
-              </linearGradient>
-            </defs>
-            <polygon points="0,0 100,0 50,34" fill="url(#flapGrad)"/>
-            <polygon points="4,0.4 96,0.4 50,31.2" fill="none" stroke="#FAF0CE" stroke-opacity="0.35" stroke-width="0.4"/>
-            <polyline points="0,0.4 50,33.6 100,0.4" fill="none" stroke="#EBD39A" stroke-width="0.85"/>
-          </svg>
+          <div class="flap-face flap-front">
+            <div class="flap-light-glaze"></div>
+            <svg class="flap-foil-edge" viewBox="0 0 100 100" preserveAspectRatio="none">
+              <path d="M0.4,1 C6.5,13.5 28.5,55.5 44.3,87.5 C47.6,94.6 52.4,94.6 55.7,87.5 C71.5,55.5 93.5,13.5 99.6,1" fill="none" stroke="#EED9A4" stroke-opacity="0.72" stroke-width="0.65" vector-effect="non-scaling-stroke"/>
+              <path d="M4,0.8 C10,13 31,52 45.2,81.5 C48,87.5 52,87.5 54.8,81.5 C69,52 90,13 96,0.8" fill="none" stroke="#FAF0CE" stroke-opacity="0.34" stroke-width="0.5" vector-effect="non-scaling-stroke"/>
+            </svg>
+          </div>
+          <div class="flap-face flap-back">
+            <div class="flap-liner-sheet"></div>
+            <div class="flap-inner-shade"></div>
+            <svg class="flap-foil-edge" viewBox="0 0 100 100" preserveAspectRatio="none">
+              <path d="M0.4,99 C6.5,86.5 28.5,44.5 44.3,12.5 C47.6,5.4 52.4,5.4 55.7,12.5 C71.5,44.5 93.5,86.5 99.6,99" fill="none" stroke="#CFA858" stroke-opacity="0.6" stroke-width="0.65" vector-effect="non-scaling-stroke"/>
+            </svg>
+          </div>
         </div>
 
-        <!-- Embossed Gold & Emerald Monogram Wax Seal -->
+        <!-- Real Eucalyptus & White Jasmine Sprig Tucked Behind Wax Seal -->
+        <img src="images/wax-sprig.webp" width="480" height="401" alt="" aria-hidden="true" class="wax-sprig-img">
+
+        <!-- Real Poured Organic Emerald Wax Seal + Gold Monogram Stamp -->
         <button type="button" class="wax-seal-btn" id="open-envelope-btn" aria-label="Buka Segel Surat Undangan">
           <span class="wax-ripple" aria-hidden="true"></span>
-          <span class="wax-seal-disc">
-            <span class="wax-seal-inner">
-              <img src="images/monogram.png" alt="R dan E" class="wax-monogram-img">
-            </span>
-          </span>
+          <img src="images/wax-seal.webp" width="360" height="359" alt="" aria-hidden="true" class="wax-seal-photo">
+          <img src="images/monogram.png" alt="R dan E" class="wax-monogram-img">
         </button>
       </div>
 
@@ -266,15 +276,13 @@
     <section class="countdown-verse-band section" id="ayat">
       <div class="botanical-lattice lattice-dark" aria-hidden="true"></div>
       <div class="container">
-        <div class="emerald-folio-frame reveal">
-          <div class="folio-photo-bg" aria-hidden="true"></div>
-          <div class="folio-double-border" aria-hidden="true"></div>
-          <img src="images/floral-corner.webp" width="757" height="780" alt="" aria-hidden="true" loading="lazy" decoding="async" class="floral-img folio-floral tr">
-          <img src="images/floral-corner.webp" width="757" height="780" alt="" aria-hidden="true" loading="lazy" decoding="async" class="floral-img folio-floral bl">
-          <div class="folio-corner tl" aria-hidden="true"></div>
-          <div class="folio-corner tr" aria-hidden="true"></div>
-          <div class="folio-corner bl" aria-hidden="true"></div>
-          <div class="folio-corner br" aria-hidden="true"></div>
+        <div class="folio-stage-wrap reveal">
+          <img src="images/floral-swag.webp" width="780" height="298" alt="" aria-hidden="true" loading="lazy" decoding="async" class="floral-img folio-top-crown">
+          <div class="emerald-folio-frame">
+            <div class="folio-photo-bg" aria-hidden="true"></div>
+            <div class="folio-double-border" aria-hidden="true"></div>
+            <img src="images/floral-corner.webp" width="757" height="780" alt="" aria-hidden="true" loading="lazy" decoding="async" class="floral-img folio-floral tr">
+            <img src="images/floral-corner.webp" width="757" height="780" alt="" aria-hidden="true" loading="lazy" decoding="async" class="floral-img folio-floral bl">
 
           <div class="emerald-grid">
             <div class="countdown-panel">
@@ -318,6 +326,7 @@
               <cite class="verse-source">&mdash; QS. Ar-Rum: 21 &mdash;</cite>
             </div>
           </div>
+          </div>
         </div>
       </div>
 
@@ -350,7 +359,9 @@
 
         <div class="couple-editorial-grid">
           <!-- Groom Card -->
-          <article class="person-card reveal">
+          <article class="person-card person-card-groom reveal">
+            <img src="images/floral-swag.webp" width="780" height="298" alt="" aria-hidden="true" loading="lazy" decoding="async" class="floral-img card-arch-crown">
+            <img src="images/floral-corner.webp" width="757" height="780" alt="" aria-hidden="true" loading="lazy" decoding="async" class="floral-img card-bloom bl">
             <div class="person-inner-arch" aria-hidden="true"></div>
             <div class="person-wreath" aria-hidden="true">
               <img src="images/floral-wreath.webp" width="532" height="560" alt="" loading="lazy" decoding="async" class="floral-img wreath-img">
@@ -375,13 +386,15 @@
           <div class="couple-center-emblem reveal reveal-delay-1" aria-hidden="true">
             <div class="vertical-gold-line"></div>
             <div class="rings-medallion">
-              <svg width="62" height="62" viewBox="0 0 96 96"><use href="#wedding-rings-crest"/></svg>
+              <img src="images/gold-rings.webp" width="360" height="271" alt="" loading="lazy" decoding="async" class="rings-photo-img">
             </div>
             <div class="vertical-gold-line"></div>
           </div>
 
           <!-- Bride Card -->
-          <article class="person-card reveal reveal-delay-2">
+          <article class="person-card person-card-bride reveal reveal-delay-2">
+            <img src="images/floral-swag.webp" width="780" height="298" alt="" aria-hidden="true" loading="lazy" decoding="async" class="floral-img card-arch-crown">
+            <img src="images/floral-corner.webp" width="757" height="780" alt="" aria-hidden="true" loading="lazy" decoding="async" class="floral-img card-bloom br">
             <div class="person-inner-arch" aria-hidden="true"></div>
             <div class="person-wreath" aria-hidden="true">
               <img src="images/floral-wreath.webp" width="532" height="560" alt="" loading="lazy" decoding="async" class="floral-img wreath-img">
@@ -471,8 +484,7 @@
             </figure>
 
             <div class="gallery-quote-plaque">
-              <div class="card-filigree-corner tl light-corner" aria-hidden="true"></div>
-              <div class="card-filigree-corner br light-corner" aria-hidden="true"></div>
+              <img src="images/wax-sprig.webp" width="480" height="401" alt="" aria-hidden="true" loading="lazy" decoding="async" class="plaque-sprig-accent">
               <img src="images/monogram.png" alt="" class="plaque-monogram-img" aria-hidden="true">
               <p class="plaque-text">
                 &ldquo;Dua hati yang dipertemukan atas izin-Nya, melangkah bersama menuju ridho dan keberkahan-Nya.&rdquo;
@@ -543,33 +555,31 @@
         <div class="events-asymmetric">
           <!-- Akad Nikah (Completed) -->
           <article class="event-card event-completed reveal">
-            <div class="card-filigree-corner tl" aria-hidden="true"></div>
-            <div class="card-filigree-corner tr" aria-hidden="true"></div>
-            <div class="card-filigree-corner bl" aria-hidden="true"></div>
-            <div class="card-filigree-corner br" aria-hidden="true"></div>
+            <div class="event-completed-botanical-bg" aria-hidden="true"></div>
+            <div class="completed-double-border" aria-hidden="true"></div>
+            <img src="images/floral-swag.webp" width="780" height="298" alt="" aria-hidden="true" loading="lazy" decoding="async" class="floral-img event-top-crown">
+            <img src="images/floral-corner.webp" width="757" height="780" alt="" aria-hidden="true" loading="lazy" decoding="async" class="floral-img card-bloom tr card-bloom-sm">
+            <img src="images/floral-corner.webp" width="757" height="780" alt="" aria-hidden="true" loading="lazy" decoding="async" class="floral-img card-bloom bl card-bloom-sm">
 
-            <div class="event-icon-crest" aria-hidden="true">
-              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
-                <path d="M12 2l3 6 6 1-4.5 4.2 1.2 6.3L12 16.5 6.3 19.5l1.2-6.3L3 9l6-1 3-6z"/>
-              </svg>
+            <div class="event-card-head">
+              <div class="event-status-row">
+                <span class="status-pill status-done">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                    <polyline points="20 6 9 17 4 12"/>
+                  </svg>
+                  Telah Dilaksanakan
+                </span>
+              </div>
+
+              <h3 class="event-name">Akad Nikah</h3>
+              <img src="images/floral-divider.webp" width="560" height="78" alt="" aria-hidden="true" loading="lazy" decoding="async" class="floral-img event-divider-img">
+              <p class="event-narrative">
+                Dengan mengucap syukur kehadirat Allah SWT, ikrar suci Akad Nikah telah dilaksanakan dengan khidmat pada:
+              </p>
             </div>
-
-            <div class="event-status-row">
-              <span class="status-pill status-done">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
-                  <polyline points="20 6 9 17 4 12"/>
-                </svg>
-                Telah Dilaksanakan
-              </span>
-            </div>
-
-            <h3 class="event-name">Akad Nikah</h3>
-            <p class="event-narrative">
-              Dengan mengucap syukur kehadirat Allah SWT, ikrar suci Akad Nikah telah dilaksanakan dengan khidmat pada:
-            </p>
 
             <div class="akad-blessing-box">
-              <svg class="akad-rings-svg" width="52" height="52" viewBox="0 0 96 96" aria-hidden="true"><use href="#wedding-rings-crest"/></svg>
+              <img src="images/gold-rings.webp" width="360" height="271" alt="" loading="lazy" decoding="async" class="akad-rings-img" aria-hidden="true">
               <p class="akad-arabic" lang="ar" dir="rtl">بَارَكَ اللَّهُ لَكُمَا وَبَارَكَ عَلَيْكُمَا</p>
               <p class="akad-translit">Barakallahu lakuma wa baraka &lsquo;alaikuma wa jama&lsquo;a bainakuma fi khair</p>
             </div>
@@ -599,7 +609,8 @@
             </dl>
 
             <div class="akad-closing-seal">
-              <span>&#10022;</span> Alhamdulillah telah berlangsung penuh keberkahan <span>&#10022;</span>
+              <img src="images/wax-seal.webp" width="360" height="359" alt="" aria-hidden="true" loading="lazy" decoding="async" class="mini-seal-accent">
+              <span>Alhamdulillah telah berlangsung penuh keberkahan</span>
             </div>
           </article>
 
@@ -607,26 +618,21 @@
           <article class="event-card event-featured reveal reveal-delay-1">
             <div class="event-featured-photo-bg" aria-hidden="true"></div>
             <div class="featured-double-border" aria-hidden="true"></div>
-            <div class="folio-corner tl" aria-hidden="true"></div>
-            <div class="folio-corner tr" aria-hidden="true"></div>
-            <div class="folio-corner bl" aria-hidden="true"></div>
-            <div class="folio-corner br" aria-hidden="true"></div>
+            <img src="images/floral-swag.webp" width="780" height="298" alt="" aria-hidden="true" loading="lazy" decoding="async" class="floral-img event-top-crown">
+            <img src="images/floral-corner.webp" width="757" height="780" alt="" aria-hidden="true" loading="lazy" decoding="async" class="floral-img card-bloom tr card-bloom-sm">
+            <img src="images/floral-corner.webp" width="757" height="780" alt="" aria-hidden="true" loading="lazy" decoding="async" class="floral-img card-bloom bl card-bloom-sm">
 
-            <div class="event-icon-crest gold" aria-hidden="true">
-              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
-                <path d="M12 2c2.5 2.5 4 5.5 4 8a4 4 0 1 1-8 0c0-2.5 1.5-5.5 4-8z"/>
-                <path d="M5 21h14M7 21v-5a5 5 0 0 1 10 0v5"/>
-              </svg>
+            <div class="event-card-head">
+              <div class="event-status-row">
+                <span class="status-pill status-upcoming">Undangan Utama</span>
+              </div>
+
+              <h3 class="event-name">Resepsi Pernikahan</h3>
+              <img src="images/floral-divider.webp" width="560" height="78" alt="" aria-hidden="true" loading="lazy" decoding="async" class="floral-img event-divider-img">
+              <p class="event-narrative">
+                Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu pada:
+              </p>
             </div>
-
-            <div class="event-status-row">
-              <span class="status-pill status-upcoming">Undangan Utama</span>
-            </div>
-
-            <h3 class="event-name">Resepsi Pernikahan</h3>
-            <p class="event-narrative">
-              Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu pada:
-            </p>
 
             <dl class="event-specs">
               <div class="spec-row">
@@ -709,10 +715,8 @@
       <img src="images/floral-corner.webp" width="757" height="780" alt="" aria-hidden="true" loading="lazy" decoding="async" class="floral-img section-floral br">
       <div class="container">
         <div class="invitees-paper reveal">
-          <div class="card-filigree-corner tl" aria-hidden="true"></div>
-          <div class="card-filigree-corner tr" aria-hidden="true"></div>
-          <div class="card-filigree-corner bl" aria-hidden="true"></div>
-          <div class="card-filigree-corner br" aria-hidden="true"></div>
+          <img src="images/floral-corner.webp" width="757" height="780" alt="" aria-hidden="true" loading="lazy" decoding="async" class="floral-img card-bloom bl card-bloom-sm">
+          <img src="images/floral-corner.webp" width="757" height="780" alt="" aria-hidden="true" loading="lazy" decoding="async" class="floral-img card-bloom br card-bloom-sm">
           <img src="images/floral-swag.webp" width="780" height="298" alt="" aria-hidden="true" loading="lazy" decoding="async" class="floral-img card-floral-crown">
 
           <div class="invitees-banner">
@@ -755,10 +759,7 @@
 
       <div class="container">
         <div class="gift-folio reveal">
-          <div class="card-filigree-corner tl" aria-hidden="true"></div>
-          <div class="card-filigree-corner tr" aria-hidden="true"></div>
-          <div class="card-filigree-corner bl" aria-hidden="true"></div>
-          <div class="card-filigree-corner br" aria-hidden="true"></div>
+          <img src="images/floral-corner.webp" width="757" height="780" alt="" aria-hidden="true" loading="lazy" decoding="async" class="floral-img card-bloom br card-bloom-sm">
 
           <div class="gift-copy">
             <img src="images/floral-swag.webp" width="780" height="298" alt="" aria-hidden="true" loading="lazy" decoding="async" class="floral-img gift-floral-swag">
@@ -846,8 +847,7 @@
 
         <div class="rsvp-split">
           <div class="rsvp-card reveal">
-            <div class="card-filigree-corner tl" aria-hidden="true"></div>
-            <div class="card-filigree-corner tr" aria-hidden="true"></div>
+            <img src="images/floral-corner.webp" width="757" height="780" alt="" aria-hidden="true" loading="lazy" decoding="async" class="floral-img card-bloom tr card-bloom-sm">
 
             <form id="rsvp-form" novalidate>
               <div class="field-group">
@@ -915,10 +915,12 @@
           </div>
 
           <div class="wishes-panel reveal reveal-delay-1">
+            <img src="images/floral-corner.webp" width="757" height="780" alt="" aria-hidden="true" loading="lazy" decoding="async" class="floral-img card-bloom br card-bloom-sm">
             <div class="wishes-panel-header">
               <h3>Untaian Doa Tamu</h3>
               <span class="wishes-count" id="wishes-count">0 Ucapan</span>
             </div>
+            <img src="images/floral-divider.webp" width="560" height="78" alt="" aria-hidden="true" loading="lazy" decoding="async" class="floral-img wishes-divider-img">
 
             <div class="rsvp-stats" aria-label="Ringkasan kehadiran">
               <div class="stat-pill present">
@@ -959,6 +961,7 @@
         <div class="footer-wreath-wrap">
           <img src="images/floral-wreath.webp" width="532" height="560" alt="" aria-hidden="true" loading="lazy" decoding="async" class="floral-img footer-wreath-img">
           <div class="footer-monogram" aria-hidden="true">
+            <img src="images/wax-seal.webp" width="360" height="359" alt="" class="footer-seal-photo">
             <img src="images/monogram.png" alt="R dan E" class="footer-monogram-img">
           </div>
         </div>
@@ -1024,7 +1027,7 @@
   <!-- Toast Notification -->
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="script.js?v=20261220c"></script>
-  <script src="depth.js?v=20261220c"></script>
+  <script src="script.js?v=20261220i"></script>
+  <script src="depth.js?v=20261220i"></script>
 </body>
 </html>

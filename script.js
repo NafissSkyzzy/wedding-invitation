@@ -57,22 +57,24 @@ function initEnvelopeExperience() {
   if (!stage || !box || !openBtn || !shell) return;
 
   let isOpening = false;
+  let openTimer = null;
 
   function openEnvelope() {
     if (isOpening) return;
     isOpening = true;
 
+    stage.classList.add('is-opening');
     box.classList.add('opening');
     window.dispatchEvent(new CustomEvent('wedding:envelope-open'));
 
-    // After flap opens & letter slides up, reveal the full invitation
-    setTimeout(() => {
+    // Choreographed reveal: unseal -> flip curved flap -> slide card up -> dissolve
+    openTimer = setTimeout(() => {
       stage.classList.add('opened');
       document.documentElement.classList.remove('envelope-locked');
       document.body.classList.remove('envelope-locked');
       shell.classList.add('visible');
       window.scrollTo({ top: 0, behavior: 'instant' });
-    }, 780);
+    }, 1680);
   }
 
   openBtn.addEventListener('click', (e) => {
@@ -94,10 +96,14 @@ function initEnvelopeExperience() {
 
   if (replayBtn) {
     replayBtn.addEventListener('click', () => {
+      if (openTimer) {
+        clearTimeout(openTimer);
+        openTimer = null;
+      }
       isOpening = false;
       box.classList.remove('opening');
       shell.classList.remove('visible');
-      stage.classList.remove('opened');
+      stage.classList.remove('opened', 'is-opening');
       document.documentElement.classList.add('envelope-locked');
       document.body.classList.add('envelope-locked');
     });
