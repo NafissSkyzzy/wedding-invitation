@@ -409,7 +409,7 @@ a {
   position: relative;
   width: 100%;
   max-width: 520px;
-  height: clamp(358px, 56dvh, 445px);
+  height: clamp(385px, 60dvh, 470px);
   perspective: 1400px;
   margin: 0 auto;
   border-radius: 18px;
@@ -500,11 +500,11 @@ a {
     radial-gradient(circle at 50% 70%, rgba(250, 240, 202, 0.16) 0%, transparent 60%),
     linear-gradient(155deg, var(--emerald-700) 0%, var(--emerald-800) 58%, var(--emerald-900) 100%);
   border: 1.5px solid rgba(215, 180, 103, 0.65);
-  clip-path: polygon(0 0, 50% clamp(84px, 13dvh, 104px), 100% 0, 100% 100%, 0 100%);
+  clip-path: polygon(0 0, 50% clamp(80px, 12.5dvh, 102px), 100% 0, 100% 100%, 0 100%);
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
-  padding: clamp(168px, 26dvh, 206px) 24px clamp(18px, 3dvh, 26px);
+  padding: clamp(160px, 23.5dvh, 200px) 22px clamp(16px, 2.8dvh, 24px);
 }
 
 .pocket-v-seam {
@@ -512,7 +512,7 @@ a {
   top: 0;
   left: 0;
   width: 100%;
-  height: clamp(88px, 13.5dvh, 108px);
+  height: clamp(84px, 13dvh, 106px);
   pointer-events: none;
   z-index: 2;
 }
@@ -532,14 +532,14 @@ a {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: clamp(6px, 1.2vh, 10px);
+  gap: clamp(5px, 1.1vh, 9px);
 }
 
 .envelope-guest-box {
   display: inline-flex;
   flex-direction: column;
   gap: 2px;
-  padding: 9px 22px;
+  padding: clamp(6px, 1vh, 8px) 20px;
   background: rgba(33, 87, 61, 0.78);
   border: 1px solid rgba(250, 240, 202, 0.55);
   border-radius: 10px;
@@ -554,22 +554,40 @@ a {
 
 .eg-name {
   font-family: var(--font-display);
-  font-size: 1.25rem;
+  font-size: clamp(1.12rem, 3vw, 1.25rem);
   font-weight: 600;
   color: var(--white);
 }
 
 .envelope-title {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1px;
   font-family: var(--font-display);
-  font-size: clamp(1.32rem, 3.2vw, 1.72rem);
+  font-size: clamp(1.22rem, 3.8vw, 1.66rem);
   font-weight: 600;
   color: var(--gold-light);
-  line-height: 1.25;
+  line-height: 1.15;
+}
+
+.envelope-couple-name {
+  display: block;
+}
+
+.envelope-couple-and {
+  display: block;
+  font-family: var(--font-script);
+  font-size: clamp(1.42rem, 4.2vw, 1.88rem);
+  font-weight: 400;
+  color: #F7E5AC;
+  line-height: 0.95;
+  margin: 1px 0;
 }
 
 .envelope-venue-line {
-  font-size: 0.8rem;
-  color: rgba(255, 255, 255, 0.8);
+  font-size: clamp(0.75rem, 2.2vw, 0.82rem);
+  color: rgba(255, 255, 255, 0.82);
   letter-spacing: 0.04em;
 }
 
@@ -579,7 +597,7 @@ a {
   top: 0;
   left: 0;
   right: 0;
-  height: clamp(124px, 19dvh, 154px);
+  height: clamp(120px, 18.5dvh, 152px);
   z-index: 4;
   transform-origin: top center;
   transform-style: preserve-3d;
@@ -596,14 +614,14 @@ a {
 /* Wax Seal Disc Only (strictly positioned on flap tip, above pocket text) */
 .wax-seal-btn {
   position: absolute;
-  top: clamp(86px, 13.5dvh, 114px);
+  top: clamp(84px, 13dvh, 110px);
   left: 50%;
   transform: translateX(-50%);
   z-index: 6;
   background: none;
   border: none;
-  width: 80px;
-  height: 80px;
+  width: clamp(68px, 10.5dvh, 80px);
+  height: clamp(68px, 10.5dvh, 80px);
   display: grid;
   place-items: center;
   transition: opacity 0.35s ease, transform 0.45s var(--ease-royal);
@@ -631,8 +649,8 @@ a {
 
 .wax-seal-disc {
   position: relative;
-  width: 80px;
-  height: 80px;
+  width: 100%;
+  height: 100%;
   border-radius: 50%;
   background: radial-gradient(circle at 32% 30%, #F7E5AE 0%, #D4AC57 48%, #8B651E 100%);
   box-shadow:
@@ -2828,11 +2846,11 @@ a {
   }
 
   .envelope-box {
-    height: clamp(350px, 56dvh, 425px);
+    height: clamp(376px, 59dvh, 445px);
   }
 
   .envelope-pocket {
-    padding: clamp(164px, 26dvh, 192px) 18px clamp(16px, 2.8dvh, 24px);
+    padding: clamp(158px, 24dvh, 192px) 16px clamp(14px, 2.5dvh, 22px);
   }
 
   .hero {
