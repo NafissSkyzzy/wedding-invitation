@@ -795,7 +795,7 @@ a {
   display: flex;
   flex-direction: column;
   gap: 1px;
-  max-width: 58%;
+  max-width: 64%;
 }
 
 .eg-kicker {
@@ -3358,6 +3358,75 @@ a {
   color: rgba(255, 255, 255, 0.68);
 }
 
+/* Floating Music Toggle Button */
+.music-toggle {
+  position: fixed;
+  bottom: 24px;
+  left: 24px;
+  z-index: 86;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  border: 1.5px solid var(--gold-light);
+  background: rgba(38, 94, 68, 0.94);
+  color: var(--gold-pale);
+  display: grid;
+  place-items: center;
+  box-shadow: 0 10px 24px rgba(18, 52, 36, 0.36);
+  transition: transform 0.25s var(--ease-royal), background-color 0.22s ease, color 0.22s ease, box-shadow 0.25s ease;
+}
+
+.music-toggle:hover {
+  background: var(--gold-grad);
+  color: #241905;
+  transform: translateY(-2px);
+}
+
+.music-toggle .music-bars {
+  display: none;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 3px;
+  height: 16px;
+}
+
+.music-toggle .music-bars i {
+  display: block;
+  width: 3px;
+  height: 100%;
+  border-radius: 2px;
+  background: currentColor;
+  transform-origin: bottom center;
+  animation: musicBarPulse 0.95s ease-in-out infinite;
+}
+
+.music-toggle .music-bars i:nth-child(2) {
+  animation-delay: 0.22s;
+  animation-duration: 0.78s;
+}
+
+.music-toggle .music-bars i:nth-child(3) {
+  animation-delay: 0.4s;
+  animation-duration: 1.05s;
+}
+
+@keyframes musicBarPulse {
+  0%, 100% { transform: scaleY(0.32); }
+  50% { transform: scaleY(1); }
+}
+
+.music-toggle.is-playing {
+  box-shadow: 0 10px 24px rgba(18, 52, 36, 0.4), 0 0 0 4px rgba(237, 212, 148, 0.24);
+}
+
+.music-toggle.is-playing .music-bars {
+  display: flex;
+}
+
+.music-toggle.is-playing .music-icon-muted {
+  display: none;
+}
+
 /* Floating Back-to-Top Button */
 .back-to-top {
   position: fixed;
@@ -3811,6 +3880,13 @@ a {
     padding: 14px 5px 12px;
     min-width: 52px;
     border-radius: 26px 26px 12px 12px;
+  }
+
+  .music-toggle {
+    bottom: 16px;
+    left: 16px;
+    width: 42px;
+    height: 42px;
   }
 
   .back-to-top {
