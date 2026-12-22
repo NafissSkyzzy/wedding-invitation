@@ -37,14 +37,10 @@ function initGuestGreeting() {
   const trimmed = rawGuest.trim();
   if (!trimmed) return;
 
-  const envelopeKicker = document.getElementById('envelope-guest-kicker');
-  if (envelopeKicker) {
-    envelopeKicker.textContent = 'Kepada Yth.';
-  }
-
   const envelopeGuest = document.getElementById('envelope-guest-name');
   if (envelopeGuest) {
     envelopeGuest.textContent = trimmed;
+    envelopeGuest.classList.toggle('is-long', trimmed.length > 20);
   }
 
   const badge = document.getElementById('guest-badge');

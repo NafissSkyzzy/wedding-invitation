@@ -828,38 +828,45 @@ a {
   -webkit-user-drag: none;
 }
 
-/* 3-Line Couple Name on Envelope */
+/* Recipient Label on Envelope */
 .envelope-title {
   position: relative;
   z-index: 1;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 0;
+  gap: 2px;
   font-family: var(--font-display);
-  font-size: clamp(1.04rem, 3.05vw, 1.48rem);
-  font-weight: 700;
-  letter-spacing: 0.01em;
   color: var(--ink-emerald);
-  line-height: 1.06;
+  line-height: 1.12;
+  margin: 2px 0 4px;
 }
 
-.envelope-couple-name {
+.envelope-to-label {
   display: block;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: clamp(0.92rem, 2.2vw, 1.14rem);
+  font-weight: 500;
+  color: var(--gold-deep);
+  letter-spacing: 0.04em;
 }
 
-.envelope-couple-and {
+.envelope-to-name {
   display: block;
-  font-family: var(--font-script);
-  font-size: clamp(1.16rem, 3.3vw, 1.66rem);
-  font-weight: 400;
-  color: var(--gold-rich);
-  background: linear-gradient(125deg, #8B651E 0%, #CFA858 50%, #8B651E 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-  line-height: 0.88;
-  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.18rem, 3.3vw, 1.76rem);
+  font-weight: 700;
+  color: var(--ink-emerald);
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  max-width: 100%;
+}
+
+.envelope-to-name.is-long {
+  white-space: normal;
+  font-size: clamp(1.02rem, 2.7vw, 1.42rem);
+  max-width: 92%;
 }
 
 .envelope-venue-line {
@@ -1919,11 +1926,24 @@ a {
 
 .person-wreath {
   position: relative;
-  width: 148px;
-  height: 148px;
-  margin: 0 auto 16px;
+  width: 196px;
+  height: 196px;
+  margin: 0 auto 14px;
   display: grid;
   place-items: center;
+}
+
+.wreath-photo {
+  position: relative;
+  z-index: 0;
+  width: 67%;
+  height: 67%;
+  object-fit: cover;
+  object-position: center top;
+  border-radius: 50%;
+  border: 2px solid rgba(237, 212, 148, 0.85);
+  box-shadow: 0 8px 20px rgba(24, 62, 43, 0.22);
+  display: block;
 }
 
 .wreath-img {
@@ -1933,15 +1953,7 @@ a {
   height: 100%;
   object-fit: contain;
   pointer-events: none;
-}
-
-.wreath-initial {
-  position: relative;
   z-index: 1;
-  font-family: var(--font-caps);
-  font-size: 2.3rem;
-  font-weight: 700;
-  color: var(--ink-emerald);
 }
 
 .person-role {
