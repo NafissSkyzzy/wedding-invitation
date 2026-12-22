@@ -8,7 +8,7 @@
   function initTilt() {
     if (!finePointer || reduceMotion) return;
 
-    const SELECTOR = '.person-card, .gallery-card, .event-card, .bank-card';
+    const SELECTOR = '.couple-profile, .gallery-card, .event-card, .bank-card';
     const MAX = 5.5;
 
     document.querySelectorAll(SELECTOR).forEach((el) => {

@@ -538,9 +538,9 @@ a {
   inset: 0;
   background-image:
     radial-gradient(circle at 50% 48%, rgba(48, 114, 83, 0.12) 18%, rgba(36, 92, 67, 0.86) 84%),
-    url('images/image4.jpg');
+    url('images/image8.jpg');
   background-size: cover;
-  background-position: center 22%;
+  background-position: center 56%;
   opacity: 0.22;
   pointer-events: none;
   z-index: 0;
@@ -1340,9 +1340,9 @@ a {
   inset: 0;
   background-image:
     radial-gradient(ellipse at 50% 44%, rgba(62, 138, 102, 0.16) 22%, rgba(48, 114, 83, 0.88) 84%),
-    url('images/image1.jpg');
+    url('images/image10.jpg');
   background-size: cover;
-  background-position: center 22%;
+  background-position: center 56%;
   opacity: 0.24;
   pointer-events: none;
   z-index: 0;
@@ -1776,9 +1776,9 @@ a {
   inset: 0;
   background-image:
     radial-gradient(ellipse at 50% 45%, rgba(36, 92, 67, 0.2) 25%, rgba(36, 92, 67, 0.9) 90%),
-    url('images/image4.jpg');
+    url('images/image9.jpg');
   background-size: cover;
-  background-position: center 26%;
+  background-position: center 62%;
   opacity: 0.16;
   pointer-events: none;
   z-index: 0;
@@ -1891,6 +1891,7 @@ a {
 /* ==========================================================================
    3. COUPLE SECTION (FRESH BOTANICAL GREEN + ARCHED STATIONERY CARDS)
    ========================================================================== */
+/* Modern Editorial Couple Profile Cards (zero tombstone/arch look) */
 .couple-section {
   background-color: var(--green-mid);
   background-image:
@@ -1902,99 +1903,267 @@ a {
   background-position: center;
 }
 
-.couple-editorial-grid {
-  display: grid;
-  grid-template-columns: 1fr 112px 1fr;
-  gap: 24px;
-  align-items: stretch;
+.couple-magazine {
+  max-width: 960px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
 }
 
-.person-card {
+.couple-profile {
   position: relative;
+  display: grid;
+  grid-template-columns: 310px 1fr;
+  gap: 38px;
+  align-items: center;
+  padding: 26px 40px 26px 26px;
+  border-radius: 22px;
   background-color: var(--ivory);
   background-image:
-    radial-gradient(circle at 50% 0%, rgba(255, 255, 255, 0.72) 0%, transparent 50%),
-    linear-gradient(180deg, rgba(255, 253, 249, 0.62) 0%, rgba(246, 240, 226, 0.66) 100%),
+    radial-gradient(circle at 92% 10%, rgba(207, 168, 88, 0.14), transparent 48%),
+    linear-gradient(180deg, rgba(255, 253, 249, 0.74) 0%, rgba(246, 240, 226, 0.78) 100%),
     url('images/ivory-paper.webp');
   background-size: auto, auto, cover;
   background-position: center;
-  border: 1px solid rgba(196, 158, 78, 0.48);
-  border-radius: 190px 190px 26px 26px;
-  padding: 62px 34px 40px;
-  text-align: center;
+  border: 1px solid rgba(196, 158, 78, 0.42);
   box-shadow:
-    inset 0 2px 0 rgba(255, 255, 255, 0.94),
-    0 0 0 6px rgba(252, 248, 238, 0.92),
-    0 0 0 7px rgba(196, 158, 78, 0.34),
-    var(--shadow-card);
-  transition: transform 0.32s var(--ease-royal);
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.94),
+    0 28px 60px -22px rgba(12, 38, 25, 0.46),
+    0 6px 18px -8px rgba(12, 38, 25, 0.18);
+  overflow: visible;
+  transition: transform 0.34s var(--ease-royal), box-shadow 0.34s ease;
 }
 
-.person-card:hover {
-  transform: translateY(-5px);
+.couple-profile.profile-bride {
+  grid-template-columns: 1fr 310px;
+  padding: 26px 26px 26px 40px;
 }
 
-.person-inner-arch {
+.couple-profile.profile-bride .profile-media {
+  order: 2;
+}
+
+.couple-profile.profile-bride .profile-body {
+  order: 1;
+}
+
+.profile-media {
+  position: relative;
+  z-index: 2;
+}
+
+.profile-frame-accent {
   position: absolute;
-  inset: 11px;
-  border: 1px solid rgba(180, 138, 52, 0.34);
-  border-radius: 180px 180px 18px 18px;
-  box-shadow: inset 0 2px 10px rgba(36, 92, 67, 0.06);
+  inset: 10px -10px -10px 10px;
+  border: 1.5px solid rgba(180, 138, 52, 0.45);
+  border-radius: 16px;
   pointer-events: none;
-}
-
-.person-wreath {
-  position: relative;
-  width: 196px;
-  height: 196px;
-  margin: 0 auto 14px;
-  display: grid;
-  place-items: center;
-}
-
-.wreath-photo {
-  position: relative;
   z-index: 0;
-  width: 67%;
-  height: 67%;
-  object-fit: cover;
-  object-position: center top;
-  border-radius: 50%;
-  border: 2px solid rgba(237, 212, 148, 0.85);
-  box-shadow: 0 8px 20px rgba(24, 62, 43, 0.22);
-  display: block;
 }
 
-.wreath-img {
-  position: absolute;
-  inset: 0;
+.profile-bride .profile-frame-accent {
+  inset: 10px 10px -10px -10px;
+}
+
+.profile-photo-wrap {
+  position: relative;
+  z-index: 1;
+  aspect-ratio: 4 / 5;
+  border-radius: 16px;
+  overflow: hidden;
+  background: var(--green-deep);
+  border: 1px solid rgba(255, 255, 255, 0.72);
+  box-shadow: 0 18px 34px -14px rgba(16, 48, 33, 0.42);
+}
+
+.profile-photo {
   width: 100%;
   height: 100%;
-  object-fit: contain;
-  pointer-events: none;
-  z-index: 1;
+  object-fit: cover;
+  object-position: center 14%;
+  display: block;
+  transition: transform 0.55s var(--ease-royal);
 }
 
-.person-role {
-  display: inline-block;
-  font-size: 0.7rem;
-  font-weight: 600;
+.couple-profile:hover .profile-photo {
+  transform: scale(1.035);
+}
+
+.profile-photo-scrim {
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 30%;
+  background: linear-gradient(to top, rgba(16, 48, 33, 0.56) 0%, transparent 100%);
+  pointer-events: none;
+}
+
+.profile-index {
+  position: absolute;
+  bottom: 14px;
+  left: 14px;
+  padding: 4px 11px;
+  border-radius: 999px;
+  background: rgba(24, 62, 43, 0.78);
+  border: 1px solid rgba(251, 241, 208, 0.55);
+  color: var(--gold-pale);
+  font-family: var(--font-caps);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+}
+
+.profile-body {
+  position: relative;
+  z-index: 2;
+  text-align: left;
+  padding: 8px 6px;
+}
+
+.profile-initial-mark {
+  position: absolute;
+  top: -18px;
+  right: 4px;
+  font-family: var(--font-display);
+  font-size: clamp(5.2rem, 9.5vw, 7.6rem);
+  font-weight: 700;
+  line-height: 0.85;
+  color: rgba(48, 114, 83, 0.065);
+  pointer-events: none;
+  user-select: none;
+}
+
+.profile-kicker-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  margin-bottom: 12px;
+}
+
+.profile-gold-dash {
+  width: 28px;
+  height: 1.5px;
+  background: linear-gradient(90deg, var(--gold-rich), var(--gold-light));
+}
+
+.profile-role-label {
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 700;
   letter-spacing: 0.22em;
   text-transform: uppercase;
-  color: var(--gold-pale);
-  background: linear-gradient(135deg, var(--green-deep) 0%, var(--green-primary) 100%);
-  padding: 6px 18px;
-  border-radius: 999px;
-  border: 1px solid var(--gold);
-  margin-bottom: 16px;
+  color: var(--gold-deep);
 }
 
-.person-name {
+.profile-fullname {
   font-family: var(--font-display);
-  font-size: clamp(1.85rem, 3vw, 2.32rem);
+  font-size: clamp(2.05rem, 3.6vw, 2.78rem);
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--ink-emerald);
+  margin-bottom: 18px;
+}
+
+.profile-lineage-meta {
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  margin-bottom: 12px;
+}
+
+.profile-parents-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.parent-block {
+  padding: 13px 16px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.72);
+  border: 1px solid rgba(180, 138, 52, 0.24);
+  border-left: 3px solid var(--gold);
+  box-shadow: 0 6px 14px -10px rgba(24, 62, 43, 0.16);
+}
+
+.parent-tag {
+  display: block;
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gold-deep);
+  margin-bottom: 3px;
+}
+
+.parent-name {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 1.18rem;
   font-weight: 700;
   color: var(--ink-emerald);
-  line-height: 1.18;
+  line-height: 1.25;
+}
+
+.profile-bloom {
+  position: absolute;
+  width: clamp(92px, 12vw, 146px);
+  height: auto;
+  pointer-events: none;
+  z-index: 3;
+  opacity: 0.9;
+}
+
+.profile-bloom.br {
+  bottom: -22px;
+  right: -20px;
+  transform: rotate(180deg);
+}
+
+.profile-bloom.bl {
+  bottom: -22px;
+  left: -20px;
+  transform: scaleY(-1);
+}
+
+/* Minimal Modern Interlocking Rings Bridge */
+.couple-bridge {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  padding: 6px 24px;
+}
+
+.bridge-line {
+  flex: 1;
+  max-width: 240px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(251, 241, 208, 0.78), transparent);
+}
+
+.bridge-rings {
+  width: 86px;
+  height: 86px;
+  border-radius: 50%;
+  padding: 11px;
+  background: radial-gradient(circle at 35% 30%, #FFFDF8 0%, #F4ECDD 72%, #E6D9BF 100%);
+  border: 1.5px solid var(--gold-light);
+  display: grid;
+  place-items: center;
+  box-shadow: 0 14px 28px -10px rgba(10, 34, 22, 0.45), 0 0 0 5px rgba(251, 241, 208, 0.16);
+  flex-shrink: 0;
+}
+
+.rings-photo-img {
+  width: 100%;
+  height: auto;
+  display: block;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-drag: none;
 }
 
 .person-gold-bar {
@@ -2021,69 +2190,6 @@ a {
   transform: rotate(45deg);
 }
 
-.person-lineage-label {
-  font-size: 0.85rem;
-  color: var(--ink-muted);
-  margin-bottom: 6px;
-}
-
-.person-parents {
-  font-size: 1rem;
-  line-height: 1.75;
-  color: var(--ink);
-}
-
-.person-parents strong {
-  color: var(--ink-emerald);
-  font-weight: 600;
-}
-
-.amp-inline {
-  font-family: var(--font-script);
-  font-size: 1.62rem;
-  color: var(--gold-rich);
-}
-
-.couple-center-emblem {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 14px;
-}
-
-.vertical-gold-line {
-  width: 1px;
-  flex: 1;
-  min-height: 44px;
-  background: linear-gradient(180deg, transparent, var(--gold-pale), transparent);
-}
-
-.rings-medallion {
-  width: 102px;
-  height: 102px;
-  border-radius: 50%;
-  padding: 12px;
-  background:
-    radial-gradient(circle at 35% 30%, #FFFDF8 0%, #F4ECDD 68%, #E6D9BF 100%);
-  border: 2px solid var(--gold);
-  display: grid;
-  place-items: center;
-  box-shadow:
-    inset 0 2px 6px rgba(180, 138, 52, 0.22),
-    0 16px 32px rgba(10, 34, 22, 0.42),
-    0 0 0 6px rgba(251, 241, 208, 0.22);
-}
-
-.rings-photo-img {
-  width: 100%;
-  height: auto;
-  display: block;
-  pointer-events: none;
-  user-select: none;
-  -webkit-user-drag: none;
-}
-
 /* ==========================================================================
    4. GALERI PREWEDDING (AIRY MIST-SAGE MUSEUM GALLERY)
    ========================================================================== */
@@ -2102,19 +2208,19 @@ a {
   inset: 0;
   background-image:
     radial-gradient(ellipse at 50% 45%, rgba(240, 247, 242, 0.65) 18%, rgba(240, 247, 242, 0.96) 86%),
-    url('images/image1.jpg');
+    url('images/image8.jpg');
   background-size: cover;
-  background-position: center 25%;
-  opacity: 0.25;
+  background-position: center 56%;
+  opacity: 0.22;
   pointer-events: none;
   z-index: 0;
 }
 
-.gallery-editorial-grid {
+.gallery-showcase-grid,
+.gallery-classic-grid {
   display: grid;
-  grid-template-columns: 1fr 1.18fr 1fr;
-  gap: 28px;
-  align-items: stretch;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
 }
 
 .gallery-card {
@@ -2126,50 +2232,31 @@ a {
     url('images/ivory-paper.webp');
   background-size: auto, cover;
   background-position: center;
-  border: 1px solid rgba(196, 158, 78, 0.45);
-  padding: 15px 15px 18px;
+  border: 1px solid rgba(196, 158, 78, 0.42);
+  border-radius: 18px;
+  padding: 12px 12px 15px;
   box-shadow:
     inset 0 1.5px 0 rgba(255, 255, 255, 0.94),
-    0 0 0 5px rgba(252, 248, 238, 0.9),
-    0 22px 44px -18px rgba(18, 52, 36, 0.28);
+    0 20px 42px -18px rgba(18, 52, 36, 0.26);
   cursor: pointer;
   display: flex;
   flex-direction: column;
-  transition: transform 0.36s var(--ease-royal), box-shadow 0.36s var(--ease-royal);
+  transition: transform 0.34s var(--ease-royal), box-shadow 0.34s var(--ease-royal);
 }
 
 .gallery-card:hover {
-  transform: translateY(-6px) rotate(0deg);
+  transform: translateY(-5px);
   box-shadow:
     inset 0 1.5px 0 rgba(255, 255, 255, 0.94),
-    0 0 0 6px rgba(252, 248, 238, 0.96),
-    0 28px 54px -18px rgba(18, 52, 36, 0.36);
-}
-
-.gallery-card-arch {
-  border-radius: 220px 220px 22px 22px;
-}
-
-.gallery-editorial-grid > figure:first-child,
-.gallery-editorial-grid > figure:last-child {
-  --rest-rot: 0deg;
-  transform: none;
-}
-
-.gallery-editorial-grid > figure:first-child:hover,
-.gallery-editorial-grid > figure:last-child:hover {
-  transform: translateY(-6px);
-}
-
-.gallery-card-wide {
-  border-radius: 22px;
+    0 28px 52px -18px rgba(18, 52, 36, 0.34);
 }
 
 .gallery-frame {
   position: relative;
   overflow: hidden;
+  border-radius: 12px;
   background: var(--green-deep);
-  border: 1px solid rgba(48, 114, 83, 0.24);
+  border: 1px solid rgba(48, 114, 83, 0.18);
 }
 
 .gallery-frame::after {
@@ -2177,35 +2264,100 @@ a {
   position: absolute;
   inset: 0;
   border-radius: inherit;
-  box-shadow: inset 0 2px 10px rgba(10, 32, 21, 0.28);
+  box-shadow: inset 0 2px 10px rgba(10, 32, 21, 0.22);
   pointer-events: none;
   z-index: 1;
 }
 
-.arch-frame {
-  border-radius: 208px 208px 14px 14px;
+.portrait-frame {
   aspect-ratio: 3 / 4;
-  flex: 1;
-}
-
-.wide-frame {
-  border-radius: 14px;
-  aspect-ratio: 16 / 10;
 }
 
 .gallery-img {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  display: block;
   transition: transform 0.6s var(--ease-royal);
 }
 
-.gallery-img.pos-garden { object-position: center 22%; }
-.gallery-img.pos-rings { object-position: center 18%; }
-.gallery-img.pos-doorway { object-position: center 20%; }
+.gallery-img.studio-wide {
+  transform: scale(1.22);
+  transform-origin: center 72%;
+}
 
 .gallery-card:hover .gallery-img {
   transform: scale(1.045);
+}
+
+.gallery-card:hover .gallery-img.studio-wide {
+  transform: scale(1.27);
+}
+
+.gallery-img.pos-s5 { object-position: center 16%; }
+.gallery-img.pos-s6 { object-position: center 14%; }
+.gallery-img.pos-s7 { object-position: center 68%; }
+.gallery-img.pos-s8 { object-position: center 66%; }
+.gallery-img.pos-s9 { object-position: center 70%; }
+.gallery-img.pos-s10 { object-position: center 66%; }
+.gallery-img.pos-garden {
+  object-position: center 16%;
+  transform: scale(1.08);
+  transform-origin: center top;
+}
+.gallery-img.pos-rings {
+  object-position: center 14%;
+  transform: scale(1.08);
+  transform-origin: center top;
+}
+.gallery-card:hover .gallery-img.pos-garden,
+.gallery-card:hover .gallery-img.pos-rings {
+  transform: scale(1.13);
+}
+.gallery-img.pos-doorway { object-position: center 20%; }
+
+.gallery-quote-banner {
+  margin: 34px auto 0;
+  max-width: 780px;
+  flex-direction: row;
+  gap: 24px;
+  text-align: left;
+  padding: 24px 32px;
+}
+
+.gallery-quote-banner .plaque-monogram-img {
+  margin-bottom: 0;
+  flex-shrink: 0;
+}
+
+.gallery-sub-label {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--gold-deep);
+  margin: 0 auto 22px;
+}
+
+.gallery-sub-label::before,
+.gallery-sub-label::after {
+  content: '';
+  width: 48px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(180, 138, 52, 0.55));
+}
+
+.gallery-sub-label::after {
+  background: linear-gradient(90deg, rgba(180, 138, 52, 0.55), transparent);
+}
+
+.gallery-sub-label span {
+  color: var(--gold-rich);
+  font-size: 0.8em;
 }
 
 .gallery-scrim {
@@ -2450,9 +2602,9 @@ a {
   border-radius: inherit;
   background-image:
     radial-gradient(circle at 70% 35%, rgba(36, 92, 67, 0.22) 20%, rgba(28, 74, 54, 0.92) 92%),
-    url('images/image4.jpg');
+    url('images/image10.jpg');
   background-size: cover;
-  background-position: center 22%;
+  background-position: center 56%;
   opacity: 0.16;
   pointer-events: none;
   z-index: 0;
@@ -2935,7 +3087,8 @@ a {
 }
 
 .bg-photo-couple-soft {
-  background-image: url('images/image2.jpg');
+  background-image: url('images/image8.jpg');
+  background-position: center 56%;
   opacity: 0.14;
   filter: grayscale(100%) contrast(1.06);
   mix-blend-mode: luminosity;
@@ -3283,9 +3436,9 @@ a {
   inset: 0;
   background-image:
     radial-gradient(ellipse at 50% 50%, rgba(36, 92, 67, 0.24) 15%, rgba(31, 80, 57, 0.92) 86%),
-    url('images/image1.jpg');
+    url('images/image9.jpg');
   background-size: cover;
-  background-position: center 28%;
+  background-position: center 62%;
   opacity: 0.14;
   pointer-events: none;
   z-index: 0;
@@ -3654,31 +3807,80 @@ a {
     border-top: 1px solid rgba(251, 241, 208, 0.3);
   }
 
-  .couple-editorial-grid {
+  .couple-profile,
+  .couple-profile.profile-bride {
     grid-template-columns: 1fr;
-    gap: 34px;
-  }
-
-  .couple-center-emblem {
-    flex-direction: row;
-  }
-
-  .vertical-gold-line {
-    width: auto;
-    height: 1px;
-    min-height: 0;
-    flex: 1;
-    background: linear-gradient(90deg, transparent, var(--gold-pale), transparent);
-  }
-
-  .gallery-editorial-grid {
-    grid-template-columns: repeat(2, 1fr);
     gap: 20px;
+    padding: 18px 18px 24px;
   }
 
-  .gallery-center-stack {
+  .couple-profile.profile-bride .profile-media,
+  .couple-profile.profile-bride .profile-body {
+    order: initial;
+  }
+
+  .profile-photo-wrap {
+    aspect-ratio: 4 / 4.3;
+  }
+
+  .profile-frame-accent {
+    inset: 8px -6px -6px 8px;
+  }
+
+  .profile-bride .profile-frame-accent {
+    inset: 8px 8px -6px -6px;
+  }
+
+  .profile-initial-mark {
+    top: -10px;
+    right: 2px;
+    font-size: 4.5rem;
+  }
+
+  .profile-bloom {
+    width: 90px;
+  }
+
+  .profile-bloom.br {
+    bottom: -14px;
+    right: -12px;
+  }
+
+  .profile-bloom.bl {
+    bottom: -14px;
+    left: -12px;
+  }
+
+  .couple-bridge {
+    gap: 12px;
+    padding: 2px 12px;
+  }
+
+  .bridge-rings {
+    width: 72px;
+    height: 72px;
+    padding: 9px;
+  }
+
+  .gallery-showcase-grid,
+  .gallery-classic-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+  }
+
+  .gallery-card-span-mobile {
     grid-column: 1 / -1;
-    order: 3;
+  }
+
+  .gallery-card-span-mobile .classic-rings-frame {
+    aspect-ratio: 16 / 10;
+  }
+
+  .gallery-quote-banner {
+    flex-direction: column;
+    text-align: center;
+    gap: 12px;
+    padding: 24px 20px;
   }
 }
 
@@ -3885,13 +4087,14 @@ a {
     padding-top: 44px;
   }
 
-  .person-card {
-    border-radius: 150px 150px 22px 22px;
-    padding: 42px 22px 32px;
+  .profile-parents-grid {
+    grid-template-columns: 1fr;
+    gap: 10px;
   }
 
-  .person-inner-arch {
-    border-radius: 140px 140px 16px 16px;
+  .profile-fullname {
+    font-size: 1.92rem;
+    margin-bottom: 14px;
   }
 
   .invitees-list {
@@ -3936,12 +4139,36 @@ a {
 }
 
 @media (max-width: 560px) {
-  .gallery-editorial-grid {
-    grid-template-columns: 1fr;
+  .gallery-showcase-grid,
+  .gallery-classic-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 11px;
   }
 
-  .gallery-center-stack {
-    order: 0;
+  .gallery-card {
+    padding: 8px 8px 11px;
+    border-radius: 14px;
+  }
+
+  .gallery-caption {
+    padding: 10px 4px 2px;
+  }
+
+  .gallery-tag {
+    font-size: 0.56rem;
+    letter-spacing: 0.14em;
+  }
+
+  .gallery-title {
+    font-size: 1.02rem;
+    line-height: 1.22;
+  }
+
+  .gallery-zoom-btn {
+    width: 30px;
+    height: 30px;
+    bottom: 8px;
+    right: 8px;
   }
 
   .wish-card {
