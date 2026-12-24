@@ -9,10 +9,6 @@ const STORAGE_KEY = 'mrv_er_wedding_wishes_v1';
    Kosong = mode lokal (tersimpan di browser saja, untuk uji coba). */
 const SHEETS_ENDPOINT = 'https://script.google.com/macros/s/AKfycbxxzfriFPSxCAsRXu2-G1ImBp4a7t9DFh9Mj2TjmPrvafOqLPCumoNEVjYqgDeQMOt8Ew/exec';
 
-/* Opsional: isi dengan path MP3 lokal (contoh: 'audio/wedding.mp3') bila ingin
-   memakai lagu sendiri. Kosong = memakai alunan piano & strings romantis bawaan. */
-const CUSTOM_AUDIO_SRC = '';
-
 document.addEventListener('DOMContentLoaded', () => {
   initGuestGreeting();
   initWeddingMusic();
@@ -909,358 +905,119 @@ function showToast(message) {
   }, 2800);
 }
 
-/* ===== 12. Romantic Wedding Audio (Felt Piano, Velvet Strings & Harp) ===== */
+/* ===== 12. Wedding Background Audio (audio/wedding-song.mp3) ===== */
 function initWeddingMusic() {
   const toggleBtn = document.getElementById('music-toggle');
-  if (!toggleBtn) return;
+  const audio = document.getElementById('wedding-audio');
+  if (!toggleBtn || !audio) return;
 
-  let isPlaying = false;
+  const TARGET_VOLUME = 0.72;
+  const FADE_MS = 900;
   let userMuted = false;
+  let fadeFrame = null;
 
-  // Optional external MP3 mode
-  let customAudio = null;
-  if (CUSTOM_AUDIO_SRC) {
-    customAudio = new Audio(CUSTOM_AUDIO_SRC);
-    customAudio.loop = true;
-    customAudio.volume = 0.45;
+  audio.volume = 0;
+
+  function cancelFade() {
+    if (fadeFrame !== null) {
+      cancelAnimationFrame(fadeFrame);
+      fadeFrame = null;
+    }
   }
 
-  // Web Audio romantic synthesizer (0 KB download, stereo hall reverb)
-  const AudioCtx = window.AudioContext || window.webkitAudioContext;
-  let ctx = null;
-  let masterGain = null;
-  let dryBus = null;
-  let reverbBus = null;
-  let loopTimer = null;
-  let barIndex = 0;
+  function fadeVolumeTo(target, onDone) {
+    cancelFade();
+    const startVol = audio.volume;
+    const startTime = performance.now();
 
-  // Frequency map (D Major bridal ballad)
-  const N = {
-    F2: 92.50, G2: 98.00, A2: 110.00, B2: 123.47, Cs3: 138.59,
-    D3: 146.83, E3: 164.81, Fs3: 185.00, G3: 196.00, A3: 220.00, B3: 246.94,
-    Cs4: 277.18, D4: 293.66, E4: 329.63, Fs4: 369.99, G4: 392.00, A4: 440.00, B4: 493.88,
-    Cs5: 554.37, D5: 587.33, E5: 659.25, Fs5: 739.99, G5: 783.99, A5: 880.00,
-    D6: 1174.66, E6: 1318.51, Fs6: 1479.98,
-  };
-
-  const BEAT = 0.909; // ~66 BPM serene bridal tempo
-  const BAR_MS = BEAT * 4 * 1000;
-
-  // 16-bar serene D-Major wedding progression (verse + chorus bloom)
-  const PROGRESSION = [
-    // Bars 1–8: Gentle felt piano verse
-    { pad: ['D3', 'A3', 'Fs4'], arp: ['D3', 'A3', 'E4', 'Fs4'], mel: [[0.0, 'Fs5', 2.0, 0.2], [2.0, 'E5', 1.0, 0.16], [3.0, 'D5', 1.5, 0.17]], bell: null },
-    { pad: ['Cs3', 'A3', 'E4'], arp: ['Cs3', 'A3', 'E4', 'A4'], mel: [[0.0, 'E5', 2.5, 0.19], [2.5, 'Cs5', 1.6, 0.15]], bell: [0.0, 'A5'] },
-    { pad: ['B2', 'Fs3', 'D4'], arp: ['B2', 'Fs3', 'A3', 'D4'], mel: [[0.0, 'D5', 1.5, 0.18], [1.5, 'Fs5', 1.2, 0.19], [2.75, 'A5', 1.8, 0.18]], bell: null },
-    { pad: ['Fs2', 'Cs3', 'A3'], arp: ['F2', 'Cs3', 'A3', 'E4'], mel: [[0.0, 'G5', 1.5, 0.18], [1.5, 'Fs5', 1.3, 0.18], [3.0, 'E5', 1.5, 0.16]], bell: [0.0, 'Fs5'] },
-    { pad: ['G2', 'D3', 'B3'], arp: ['G2', 'D3', 'Fs3', 'B3'], mel: [[0.0, 'D5', 1.2, 0.18], [1.25, 'B4', 1.1, 0.15], [2.25, 'D5', 1.0, 0.17], [3.2, 'Fs5', 1.2, 0.18]], bell: null },
-    { pad: ['Fs2', 'D3', 'A3'], arp: ['F2', 'D3', 'A3', 'D4'], mel: [[0.0, 'E5', 2.2, 0.19], [2.25, 'D5', 2.0, 0.17]], bell: [2.25, 'A5'] },
-    { pad: ['E2', 'B2', 'G3'], arp: ['E3', 'B3', 'Fs4', 'G4'], mel: [[0.0, 'B4', 1.2, 0.15], [1.25, 'E5', 1.4, 0.18], [2.75, 'G5', 1.8, 0.18]], bell: null },
-    { pad: ['A2', 'E3', 'A3'], arp: ['A2', 'E3', 'G3', 'D4'], mel: [[0.0, 'Fs5', 2.0, 0.18], [2.0, 'E5', 2.2, 0.16]], bell: [2.0, 'Cs5'], resolve: { beat: 2.0, note: 'Cs4' } },
-
-    // Bars 9–16: Warm romantic chorus bloom
-    { pad: ['D3', 'A3', 'Fs4'], arp: ['D3', 'A3', 'D4', 'Fs4'], mel: [[0.0, 'A5', 2.0, 0.22], [2.0, 'Fs5', 1.1, 0.19], [3.0, 'D5', 1.4, 0.18]], bell: [0.0, 'D6'] },
-    { pad: ['Cs3', 'A3', 'E4'], arp: ['Cs3', 'A3', 'E4', 'A4'], mel: [[0.0, 'E5', 1.3, 0.18], [1.25, 'A5', 1.5, 0.21], [2.8, 'G5', 1.5, 0.18]], bell: null },
-    { pad: ['B2', 'Fs3', 'D4'], arp: ['B2', 'Fs3', 'Cs4', 'D4'], mel: [[0.0, 'Fs5', 1.8, 0.2], [2.0, 'D5', 1.2, 0.18], [3.1, 'B4', 1.4, 0.16]], bell: [0.0, 'Fs6'] },
-    { pad: ['G2', 'D3', 'B3'], arp: ['G2', 'D3', 'B3', 'Fs4'], mel: [[0.0, 'D5', 1.3, 0.18], [1.3, 'E5', 1.3, 0.19], [2.6, 'Fs5', 1.9, 0.2]], bell: null },
-    { pad: ['E2', 'B2', 'G3'], arp: ['E3', 'B3', 'G4', 'D4'], mel: [[0.0, 'G5', 1.1, 0.2], [1.0, 'Fs5', 1.1, 0.19], [2.0, 'E5', 1.1, 0.18], [3.0, 'D5', 1.5, 0.17]], bell: [0.0, 'E6'] },
-    { pad: ['Fs2', 'D3', 'A3'], arp: ['F2', 'D3', 'A3', 'Fs4'], mel: [[0.0, 'A4', 1.2, 0.16], [1.2, 'D5', 1.3, 0.19], [2.5, 'Fs5', 2.0, 0.21]], bell: null },
-    { pad: ['G2', 'D3', 'B3'], arp: ['G2', 'D3', 'A3', 'B3'], mel: [[0.0, 'E5', 1.6, 0.2], [1.75, 'D5', 1.2, 0.18], [3.0, 'B4', 1.5, 0.16]], bell: [0.0, 'D6'] },
-    { pad: ['A2', 'E3', 'A3'], arp: ['A2', 'E3', 'D4', 'A3'], mel: [[0.0, 'D5', 1.4, 0.18], [1.5, 'Cs5', 1.4, 0.16], [3.0, 'E5', 1.4, 0.17]], bell: [2.0, 'E6'], resolve: { beat: 2.0, note: 'Cs4' } },
-  ];
-
-  // Fallback low notes for pad warmth (Fs2 mapped softly)
-  N.Fs2 = 92.50;
-  N.E2 = 82.41;
-
-  function ensureAudioGraph() {
-    if (ctx) return true;
-    if (!AudioCtx) return false;
-    try {
-      ctx = new AudioCtx();
-
-      const compressor = ctx.createDynamicsCompressor();
-      compressor.threshold.value = -16;
-      compressor.knee.value = 18;
-      compressor.ratio.value = 3.2;
-      compressor.attack.value = 0.015;
-      compressor.release.value = 0.25;
-
-      masterGain = ctx.createGain();
-      masterGain.gain.value = 0.0001;
-
-      dryBus = ctx.createGain();
-      dryBus.gain.value = 0.72;
-
-      reverbBus = ctx.createGain();
-      reverbBus.gain.value = 0.42;
-
-      // Procedural velvet stereo concert-hall impulse response (2.8s tail)
-      const rate = ctx.sampleRate;
-      const len = Math.floor(rate * 2.8);
-      const ir = ctx.createBuffer(2, len, rate);
-      for (let ch = 0; ch < 2; ch++) {
-        const data = ir.getChannelData(ch);
-        let lp = 0;
-        for (let i = 0; i < len; i++) {
-          const t = i / len;
-          const env = Math.pow(1 - t, 2.7) * Math.min(1, i / (rate * 0.018));
-          const white = (Math.random() * 2 - 1) * env;
-          lp += 0.22 * (white - lp); // warm velvet damping (no metallic hiss)
-          data[i] = lp;
-        }
+    function step(now) {
+      const progress = Math.min(1, (now - startTime) / FADE_MS);
+      const next = startVol + (target - startVol) * progress;
+      try {
+        audio.volume = Math.min(1, Math.max(0, next));
+      } catch (err) {
+        // volume is read-only on some mobile browsers (e.g. iOS Safari)
       }
-      const convolver = ctx.createConvolver();
-      convolver.buffer = ir;
-
-      dryBus.connect(compressor);
-      reverbBus.connect(convolver);
-      convolver.connect(compressor);
-      compressor.connect(masterGain);
-      masterGain.connect(ctx.destination);
-      return true;
-    } catch (err) {
-      return false;
-    }
-  }
-
-  function route(node) {
-    node.connect(dryBus);
-    node.connect(reverbBus);
-  }
-
-  function playPiano(freq, when, dur, gainAmt) {
-    if (!ctx || !freq) return;
-    const vGain = ctx.createGain();
-    const filter = ctx.createBiquadFilter();
-    filter.type = 'lowpass';
-    filter.frequency.setValueAtTime(Math.min(2600, freq * 6.5), when);
-    filter.frequency.exponentialRampToValueAtTime(Math.max(420, freq * 1.9), when + Math.min(0.45, dur * 0.5));
-    filter.Q.value = 0.55;
-
-    // Slight dual-string unison detune like a real grand piano
-    const osc1 = ctx.createOscillator();
-    osc1.type = 'triangle';
-    osc1.frequency.setValueAtTime(freq * 0.999, when);
-
-    const osc2 = ctx.createOscillator();
-    osc2.type = 'sine';
-    osc2.frequency.setValueAtTime(freq * 1.001, when);
-
-    const osc3 = ctx.createOscillator();
-    osc3.type = 'sine';
-    osc3.frequency.setValueAtTime(freq * 2, when);
-    const overtoneGain = ctx.createGain();
-    overtoneGain.gain.value = 0.16;
-
-    const jitter = 0.94 + Math.random() * 0.12;
-    const peak = gainAmt * jitter;
-    vGain.gain.setValueAtTime(0.0001, when);
-    vGain.gain.linearRampToValueAtTime(peak, when + 0.018);
-    vGain.gain.exponentialRampToValueAtTime(peak * 0.42, when + 0.28);
-    vGain.gain.exponentialRampToValueAtTime(0.0001, when + dur + 1.15);
-
-    osc1.connect(filter);
-    osc2.connect(filter);
-    osc3.connect(overtoneGain);
-    overtoneGain.connect(filter);
-    filter.connect(vGain);
-    route(vGain);
-
-    const stopAt = when + dur + 1.25;
-    osc1.start(when); osc2.start(when); osc3.start(when);
-    osc1.stop(stopAt); osc2.stop(stopAt); osc3.stop(stopAt);
-  }
-
-  function playPad(freqs, when, dur, gainAmt) {
-    if (!ctx) return;
-    const filter = ctx.createBiquadFilter();
-    filter.type = 'lowpass';
-    filter.frequency.value = 540;
-    filter.Q.value = 0.4;
-
-    const env = ctx.createGain();
-    env.gain.setValueAtTime(0.0001, when);
-    env.gain.linearRampToValueAtTime(gainAmt, when + 1.45);
-    env.gain.setValueAtTime(gainAmt * 0.92, when + dur - 0.5);
-    env.gain.exponentialRampToValueAtTime(0.0001, when + dur + 2.0);
-
-    filter.connect(env);
-    route(env);
-
-    freqs.forEach((f, idx) => {
-      if (!f) return;
-      const o1 = ctx.createOscillator();
-      o1.type = 'sine';
-      o1.frequency.setValueAtTime(f, when);
-      o1.detune.value = idx % 2 === 0 ? -4 : 4;
-
-      const o2 = ctx.createOscillator();
-      o2.type = 'triangle';
-      o2.frequency.setValueAtTime(f, when);
-      o2.detune.value = idx % 2 === 0 ? 5 : -5;
-      const g2 = ctx.createGain();
-      g2.gain.value = 0.22;
-
-      o1.connect(filter);
-      o2.connect(g2);
-      g2.connect(filter);
-
-      const stopAt = when + dur + 2.1;
-      o1.start(when); o2.start(when);
-      o1.stop(stopAt); o2.stop(stopAt);
-    });
-  }
-
-  function playCelesta(freq, when, gainAmt) {
-    if (!ctx || !freq) return;
-    const g = ctx.createGain();
-    const o1 = ctx.createOscillator();
-    o1.type = 'sine';
-    o1.frequency.setValueAtTime(freq, when);
-
-    const o2 = ctx.createOscillator();
-    o2.type = 'sine';
-    o2.frequency.setValueAtTime(freq * 2, when);
-    const g2 = ctx.createGain();
-    g2.gain.value = 0.14;
-
-    g.gain.setValueAtTime(0.0001, when);
-    g.gain.linearRampToValueAtTime(gainAmt, when + 0.012);
-    g.gain.exponentialRampToValueAtTime(0.0001, when + 2.6);
-
-    o1.connect(g);
-    o2.connect(g2);
-    g2.connect(g);
-    route(g);
-
-    o1.start(when); o2.start(when);
-    o1.stop(when + 2.7); o2.stop(when + 2.7);
-  }
-
-  function scheduleBar() {
-    if (!isPlaying || !ctx) return;
-    const bar = PROGRESSION[barIndex % PROGRESSION.length];
-    const t0 = ctx.currentTime + 0.06;
-    const barDur = BEAT * 4;
-
-    playPad(bar.pad.map((k) => N[k]), t0, barDur, 0.055);
-
-    bar.arp.forEach((k, i) => {
-      const human = (Math.random() - 0.5) * 0.018;
-      const vel = i === 0 ? 0.135 : 0.085;
-      playPiano(N[k], t0 + i * BEAT * 0.5 + human, 2.5, vel);
-      if (i < 2) {
-        playPiano(N[k], t0 + (2 + i * 0.5) * BEAT + human, 1.9, 0.07);
+      if (progress < 1) {
+        fadeFrame = requestAnimationFrame(step);
+      } else {
+        fadeFrame = null;
+        if (onDone) onDone();
       }
-    });
-
-    if (bar.resolve) {
-      playPiano(N[bar.resolve.note], t0 + bar.resolve.beat * BEAT, 1.8, 0.09);
     }
 
-    bar.mel.forEach(([b, k, d, v]) => {
-      const human = (Math.random() - 0.5) * 0.016;
-      playPiano(N[k], t0 + b * BEAT + human, d * BEAT + 0.5, v);
-    });
-
-    if (bar.bell) {
-      playCelesta(N[bar.bell[1]], t0 + bar.bell[0] * BEAT, 0.042);
-    }
-
-    barIndex = (barIndex + 1) % PROGRESSION.length;
-  }
-
-  function playOpenChime() {
-    if (customAudio || !ensureAudioGraph()) return;
-    const now = ctx.currentTime + 0.02;
-    ['D5', 'Fs5', 'A5', 'D6', 'E6', 'Fs6'].forEach((k, i) => {
-      playCelesta(N[k], now + i * 0.095, 0.055 - i * 0.005);
-    });
+    fadeFrame = requestAnimationFrame(step);
   }
 
   function updateButton() {
-    toggleBtn.classList.toggle('is-playing', isPlaying);
-    toggleBtn.setAttribute('aria-pressed', String(isPlaying));
-    toggleBtn.setAttribute('aria-label', isPlaying ? 'Matikan musik pernikahan' : 'Putar musik pernikahan');
-    toggleBtn.title = isPlaying ? 'Matikan Musik' : 'Putar Musik';
+    const playing = !audio.paused && !audio.ended;
+    toggleBtn.classList.toggle('is-playing', playing);
+    toggleBtn.setAttribute('aria-pressed', String(playing));
+    toggleBtn.setAttribute('aria-label', playing ? 'Matikan musik pernikahan' : 'Putar musik pernikahan');
+    toggleBtn.title = playing ? 'Matikan Musik' : 'Putar Musik';
   }
 
-  function startMusic(withChime = false) {
+  function startMusic(showFallbackToast = false) {
     if (userMuted) return;
-    if (customAudio) {
-      customAudio.play().then(() => {
-        isPlaying = true;
+    cancelFade();
+    if (audio.volume < 0.02) {
+      try {
+        audio.volume = 0.02;
+      } catch (err) { /* abaikan */ }
+    }
+    const playPromise = audio.play();
+    if (playPromise && typeof playPromise.then === 'function') {
+      playPromise.then(() => {
+        fadeVolumeTo(TARGET_VOLUME);
         updateButton();
-      }).catch(() => {});
-      return;
+      }).catch(() => {
+        updateButton();
+        if (showFallbackToast) {
+          showToast('Ketuk tombol musik di kiri bawah untuk memutar lagu.');
+        }
+      });
+    } else {
+      fadeVolumeTo(TARGET_VOLUME);
+      updateButton();
     }
-
-    if (!ensureAudioGraph()) return;
-    if (ctx.state === 'suspended') {
-      ctx.resume().catch(() => {});
-    }
-
-    isPlaying = true;
-    const now = ctx.currentTime;
-    masterGain.gain.cancelScheduledValues(now);
-    masterGain.gain.setValueAtTime(Math.max(0.0001, masterGain.gain.value), now);
-    masterGain.gain.linearRampToValueAtTime(0.62, now + 1.15);
-
-    if (withChime) playOpenChime();
-
-    clearInterval(loopTimer);
-    scheduleBar();
-    loopTimer = setInterval(scheduleBar, BAR_MS);
-    updateButton();
   }
 
   function stopMusic() {
-    isPlaying = false;
-    clearInterval(loopTimer);
-    loopTimer = null;
-
-    if (customAudio) {
-      customAudio.pause();
-      updateButton();
-      return;
-    }
-
-    if (ctx && masterGain) {
-      const now = ctx.currentTime;
-      masterGain.gain.cancelScheduledValues(now);
-      masterGain.gain.setValueAtTime(Math.max(0.0001, masterGain.gain.value), now);
-      masterGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.35);
-    }
+    cancelFade();
+    audio.pause();
     updateButton();
   }
 
+  audio.addEventListener('play', updateButton);
+  audio.addEventListener('pause', updateButton);
+  audio.addEventListener('ended', updateButton);
+
   toggleBtn.addEventListener('click', (e) => {
     e.stopPropagation();
-    if (isPlaying) {
+    if (!audio.paused && !audio.ended) {
       userMuted = true;
       stopMusic();
     } else {
       userMuted = false;
-      startMusic(false);
+      startMusic(true);
     }
   });
 
-  // Start softly with a sparkling harp chime when the guest opens the envelope
+  // Auto-play smoothly when the guest opens the envelope
   window.addEventListener('wedding:envelope-open', () => {
-    if (!userMuted && !isPlaying) {
-      startMusic(true);
-    } else if (!userMuted && isPlaying) {
-      playOpenChime();
+    if (!userMuted && audio.paused) {
+      startMusic(false);
     }
   });
 
   // Pause gently when tab is hidden, resume when visible (unless muted manually)
   document.addEventListener('visibilitychange', () => {
     if (document.hidden) {
-      if (isPlaying) stopMusic();
+      if (!audio.paused) stopMusic();
     } else if (!userMuted && document.getElementById('envelope-stage')?.classList.contains('opened')) {
       startMusic(false);
     }
   });
+
+  updateButton();
 }
